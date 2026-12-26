@@ -4,7 +4,8 @@
 #   title: { en: Intern, de: Praktikant }
 # A missing `de` falls back to `en`.
 #
-# Dates: "YYYY" or "YYYY-MM". Omit `end` for "present".
+# Dates: "YYYY" or "YYYY-MM". Omit `end` for "present". A start month in the
+# future shows as "from Feb 2027" until that month begins.
 # Never add phone number, home address or a plain email here: this file is public.
 #
 # TODO(kacper): the German texts are Claude's translations of the English CV.
@@ -34,9 +35,28 @@ profile:
     Gesundheitswesen.
 
 experience:
+  - start: 2027-02
+    title:
+      en: Digitalisation & AI Expert
+      de: Experte für Digitalisierung & KI
+    org: Delta AG
   - start: 2026-11
+    end: 2026-12
     title: AI Engineer
     org: Oktami Labs
+    highlights:
+      - en: >-
+          Built an AI-native sales platform with Claude Code, from process
+          planning and UI/UX design to implementation.
+        de: >-
+          Entwicklung einer KI-nativen Vertriebsplattform mit Claude Code, von
+          Prozessplanung und UI/UX-Design bis zur Umsetzung.
+      - en: >-
+          Optimized the sales CRM workflow, using Claude artifacts throughout
+          planning and design.
+        de: >-
+          Optimierung des CRM-Workflows im Vertrieb, mit Claude Artifacts in
+          Planung und Design.
   - start: 2025-03
     title: Tutor
     org:
@@ -152,6 +172,45 @@ education:
           Containerisierung mit Docker und Monitoring.
 
 projects:
+  - name: geobench
+    subtitle:
+      en: map benchmark for vision-language models
+      de: Karten-Benchmark für Vision-Language-Modelle
+    stack: [Python, Playwright, OpenAI API, SQLite]
+    url: https://geobench.kacperzaleski.com
+    highlights:
+      - en: >-
+          Built a benchmark that tests whether models miss a country on a blank
+          map through knowledge, vision or pointing, using separate coordinate,
+          numbered-map and click tasks.
+        de: >-
+          Benchmark, der prüft, ob Modelle ein Land auf einer leeren Karte
+          wegen Wissen, Sehen oder Zielen verfehlen, mit getrennten Koordinaten-,
+          Nummern- und Klickaufgaben.
+      - en: >-
+          Versioned test suites with oracle and random baselines; a public
+          browser quiz collects human answers for comparison.
+        de: >-
+          Versionierte Testsuiten mit Oracle- und Zufalls-Baseline; ein
+          öffentliches Browser-Quiz sammelt menschliche Antworten zum Vergleich.
+  - name: EinsteinML
+    subtitle: { en: AI study assistant, de: KI-Lernassistent }
+    stack: [Python, FastAPI, React, LLM APIs, MCP]
+    url: https://github.com/kacperzaleski/EinsteinML
+    highlights:
+      - en: >-
+          Built in a team of two: the JKU AI curriculum (293 courses, 1,752
+          skills) as a game map with a path to the next assignment.
+        de: >-
+          Zu zweit entwickelt: das AI-Curriculum der JKU (293
+          Lehrveranstaltungen, 1.752 Skills) als Spielkarte mit einem Pfad zur
+          nächsten Abgabe.
+      - en: >-
+          An LLM interviewer finds knowledge gaps and drills into prerequisites;
+          gaps feed spaced-repetition quizzes and a study plan.
+        de: >-
+          Ein LLM-Interview findet Wissenslücken und fragt Voraussetzungen ab;
+          Lücken fließen in Spaced-Repetition-Quizze und einen Lernplan ein.
   - name: GraphRAG Explorer
     subtitle:
       {
@@ -205,7 +264,7 @@ projects:
 
 skills:
   - group: { en: Programming, de: Programmiersprachen }
-    items: [Python, Java, TypeScript / JavaScript, SQL, C#]
+    items: [Python, Java, TypeScript / JavaScript, SQL]
   - group: ML & AI
     items:
       - PyTorch
@@ -214,10 +273,9 @@ skills:
       - { en: diffusion and flow models, de: Diffusions- und Flow-Modelle }
       - CNNs (U-Net, YOLO)
       - RL
-      - { en: statistics, de: Statistik }
   - group: { en: LLM systems, de: LLM-Systeme }
     items:
-      - RAG / GraphRAG
+      - { en: RAG and GraphRAG, de: RAG und GraphRAG }
       - structured outputs
       - function calling
       - { en: LLM-as-judge evaluation, de: LLM-as-Judge-Evaluation }
@@ -225,9 +283,9 @@ skills:
   - group: Backend & Web
     items: [FastAPI, Spring Boot, Node.js, Angular, React, REST APIs]
   - group: { en: Data, de: Daten }
-    items: [PostgreSQL, Oracle, Neo4j, pandas, ETL, Power BI, Grafana]
+    items: [PostgreSQL, Oracle, Neo4j, pandas, ETL, Power BI]
   - group: DevOps
-    items: [Docker, Git, Jenkins, GitHub Actions, pytest, Linux]
+    items: [Docker, Git, Jenkins, GitHub Actions, Grafana, pytest, Linux]
 
 languages:
   - name: { en: German, de: Deutsch }
@@ -265,11 +323,26 @@ volunteering:
       }
     text:
       en: >-
-        Youth mentoring, group website and Microsoft 365 administration,
-        contributions to SCOREG (national membership platform).
+        Youth mentoring; patrol leader for the Austrian contingent at the World
+        Scout Jamboree 2027 (Poland). Run the group website and Microsoft 365,
+        incl. onboarding guides (login, 2FA, shared calendars).
       de: >-
-        Jugendbetreuung, Gruppen-Website und Microsoft-365-Administration,
-        Beiträge zu SCOREG (österreichweite Mitgliederplattform).
+        Jugendbetreuung; Patrullenleiter im österreichischen Kontingent beim
+        World Scout Jamboree 2027 (Polen). Betreuung von Gruppen-Website und
+        Microsoft 365, inkl. Anleitungen (Login, 2FA, gemeinsame Kalender).
+  - start: 2026-04
+    title: { en: Volunteer Developer, de: Ehrenamtlicher Entwickler }
+    org:
+      en: SCOREG, national scout membership platform, Austria
+      de: SCOREG, österreichweite Mitgliederplattform der Pfadfinder
+    text:
+      en: >-
+        Implement features and bug fixes in Java and TypeScript, working through
+        a ticketing system in an agile team. Helped carry out the release of
+        SCOREG 2.0.
+      de: >-
+        Umsetzung von Features und Bugfixes in Java und TypeScript, über ein
+        Ticketsystem in einem agilen Team. Mitarbeit am Release von SCOREG 2.0.
 
 interests:
   en: Skiing and outdoor activities.

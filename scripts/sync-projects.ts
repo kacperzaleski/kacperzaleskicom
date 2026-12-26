@@ -9,6 +9,7 @@
  *   - local overrides from src/content/projects/<slug>.md front matter
  *   - downloads the screenshot into src/assets/projects/<slug>.<ext>
  * Merge order: repo facts < portfolio.yml < local override.
+ * Entries without a repo are built from the local override alone.
  *
  * Writes src/generated/projects.json. Never fails the build because GitHub is
  * unreachable: any repo that can't be fetched keeps its entry (and image) from
@@ -40,14 +41,16 @@ type Status = (typeof STATUSES)[number];
 
 interface Project {
   slug: string;
-  repo: string;
-  repoUrl: string;
+  repo?: string | undefined;
+  repoUrl?: string | undefined;
   title: string;
   tagline: string;
   status: Status;
   featured: boolean;
   tags: string[];
   demoUrl?: string | undefined;
+  /** Button text instead of "Live demo". */
+  demoLabel?: string | undefined;
   screenshot?: string | undefined;
   screenshotFit: "cover" | "contain";
   screenshotAlt?: string | undefined;
@@ -57,7 +60,12 @@ interface Project {
   body?: string | undefined;
   /** German texts from the local override's `de:` block (falls back to English). */
   de?:
-    | Partial<Record<"title" | "tagline" | "body" | "screenshotAlt", string>>
+    | Partial<
+        Record<
+          "title" | "tagline" | "body" | "screenshotAlt" | "demoLabel",
+          string
+        >
+      >
     | undefined;
 }
 
@@ -167,6 +175,7 @@ function germanTexts(value: unknown): Project["de"] {
     ["tagline", "tagline"],
     ["body", "body"],
     ["screenshot_alt", "screenshotAlt"],
+    ["demo_label", "demoLabel"],
   ] as const) {
     const text = str(v[from]);
     if (text) out[to] = text;
@@ -209,11 +218,56 @@ interface RepoFacts {
   topics?: string[];
 }
 
+/** "./file.png" is an image committed in src/assets/projects/. */
+function localImage(slug: string, path: string): string | undefined {
+  const file = path.slice(2);
+  if (existsSync(join(IMG_DIR, file))) return `${IMG_REL}/${file}`;
+  warn(`${slug}: screenshot ${path} not found in src/assets/projects`);
+  return undefined;
+}
+
+type Entry = { repo?: string; slug?: string };
+
+const slugOf = (e: Entry): string => {
+  const slug = e.slug ?? e.repo?.split("/")[1]?.toLowerCase();
+  if (!slug) throw new Error("projects.config.yml: entry needs repo or slug");
+  return slug;
+};
+
+/** A project without a public repo: the override file is the only source. */
+function fromOverride(slug: string): Project {
+  const { data, body } = readOverride(slug);
+  const title = str(data["title"]);
+  const status = String(data["status"] ?? "wip") as Status;
+  if (!title) throw new Error(`${slug}: no repo and no title in its override`);
+  if (!STATUSES.includes(status))
+    throw new Error(`${slug}: invalid status "${status}"`);
+  const shot = str(data["screenshot"]);
+  return {
+    slug,
+    title,
+    tagline: str(data["tagline"]) ?? "",
+    status,
+    featured: data["featured"] === true,
+    tags: Array.isArray(data["tags"]) ? data["tags"].map(String) : [],
+    demoUrl: str(data["demo_url"]),
+    demoLabel: str(data["demo_label"]),
+    screenshot: shot?.startsWith("./") ? localImage(slug, shot) : undefined,
+    screenshotFit: data["screenshot_fit"] === "contain" ? "contain" : "cover",
+    screenshotAlt: str(data["screenshot_alt"]),
+    language: str(data["language"]),
+    stars: 0,
+    pushedAt: str(data["updated"]),
+    body,
+    de: germanTexts(data["de"]),
+  };
+}
+
 async function syncOne(
-  entry: { repo: string; slug?: string },
+  entry: Entry & { repo: string },
   previous: Project | undefined,
 ): Promise<Project> {
-  const slug = entry.slug ?? entry.repo.split("/")[1]!.toLowerCase();
+  const slug = slugOf(entry);
   const override = readOverride(slug);
 
   try {
@@ -251,7 +305,9 @@ async function syncOne(
     // Screenshot: always a path inside the repo, downloaded and committed.
     let screenshot: string | undefined;
     const shotPath = str(v("screenshot"));
-    if (shotPath) {
+    if (shotPath?.startsWith("./")) {
+      screenshot = localImage(slug, shotPath);
+    } else if (shotPath) {
       const res = await getRaw(entry.repo, ref, shotPath);
       if (!res) {
         warn(
@@ -283,6 +339,7 @@ async function syncOne(
         ? (v("tags") as unknown[]).map(String)
         : [],
       demoUrl: str(v("demo_url")),
+      demoLabel: str(v("demo_label")),
       screenshot,
       screenshotFit: fit === "contain" ? "contain" : "cover",
       screenshotAlt: str(v("screenshot_alt")),
@@ -309,7 +366,7 @@ async function syncOne(
 
 async function main() {
   const config = parse(readFileSync(CONFIG, "utf8")) as {
-    projects: { repo: string; slug?: string }[];
+    projects: Entry[];
   };
   const previous: Project[] = existsSync(OUT)
     ? (JSON.parse(readFileSync(OUT, "utf8")) as Project[])
@@ -317,8 +374,10 @@ async function main() {
   const prevBySlug = new Map(previous.map((p) => [p.slug, p]));
 
   const results = await Promise.allSettled(
-    config.projects.map((e) =>
-      syncOne(e, prevBySlug.get(e.slug ?? e.repo.split("/")[1]!.toLowerCase())),
+    config.projects.map(async (e) =>
+      e.repo
+        ? syncOne({ ...e, repo: e.repo }, prevBySlug.get(slugOf(e)))
+        : fromOverride(slugOf(e)),
     ),
   );
 

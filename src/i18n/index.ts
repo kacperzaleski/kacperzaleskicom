@@ -103,12 +103,12 @@ const ui = {
     "cv.code": "Code on GitHub",
     "cv.stack": "Tech stack",
     "cv.present": "present",
+    "cv.from": "from",
     "projects.title": "Projects",
     "projects.description":
       "Machine learning projects by Kacper Zaleski: CT-to-PET translation with diffusion and flow models, a knowledge graph of Austrian banking, and more.",
     "projects.heading": "Things I've built",
-    "projects.lede":
-      "Research code and side projects, pulled from GitHub at build time.",
+    "projects.lede": "Research code and side projects.",
     "projects.featured": "Featured projects",
     "projects.more": "More projects",
     "projects.updated": "Updated",
@@ -180,12 +180,12 @@ const ui = {
     "cv.code": "Code auf GitHub",
     "cv.stack": "Technologien",
     "cv.present": "heute",
+    "cv.from": "ab",
     "projects.title": "Projekte",
     "projects.description":
       "ML-Projekte von Kacper Zaleski: CT-zu-PET-Übersetzung mit Diffusions- und Flow-Modellen, ein Knowledge Graph zum österreichischen Bankwesen und mehr.",
     "projects.heading": "Was ich gebaut habe",
-    "projects.lede":
-      "Forschungscode und eigene Projekte, beim Build direkt von GitHub geladen.",
+    "projects.lede": "Forschungscode und Nebenprojekte.",
     "projects.featured": "Ausgewählte Projekte",
     "projects.more": "Weitere Projekte",
     "projects.updated": "Aktualisiert",

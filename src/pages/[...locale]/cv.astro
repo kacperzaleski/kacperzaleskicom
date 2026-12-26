@@ -27,21 +27,21 @@ const place = (...parts: (string | undefined)[]) =>
   parts.filter(Boolean).join(", ");
 const sections: { id: string; heading: string; rows: Row[] }[] = [
   {
-    id: "experience",
-    heading: t("cv.experience"),
-    rows: cv.experience.map((e) => ({
-      title: e.title,
-      where: place(e.org, e.location),
-      when: formatSpan(e.start, e.end, lang),
-      highlights: e.highlights,
-    })),
-  },
-  {
     id: "education",
     heading: t("cv.education"),
     rows: cv.education.map((e) => ({
       title: e.degree,
       where: place(e.institution, e.location),
+      when: formatSpan(e.start, e.end, lang),
+      highlights: e.highlights,
+    })),
+  },
+  {
+    id: "experience",
+    heading: t("cv.experience"),
+    rows: cv.experience.map((e) => ({
+      title: e.title,
+      where: place(e.org, e.location),
       when: formatSpan(e.start, e.end, lang),
       highlights: e.highlights,
     })),

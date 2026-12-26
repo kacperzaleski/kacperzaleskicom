@@ -2,8 +2,9 @@
 # first, then most recently pushed).
 #
 # Each entry:
-#   repo: owner/name        (required)
-#   slug: url-safe-id       (optional; defaults to the repo name, lowercased)
+#   repo: owner/name        (leave out if there is no public repo)
+#   slug: url-safe-id       (optional; defaults to the repo name, lowercased;
+#                            required without a repo)
 #
 # Card content comes from, lowest to highest priority:
 #   1. GitHub repo facts (description, language, stars, last push)
@@ -11,6 +12,9 @@
 #   3. src/content/projects/<slug>.md front matter (local overrides)
 
 projects:
+  - repo: kacperzaleski/EinsteinML
+    slug: einsteinml
+  - slug: geobench # no public repo, card comes from src/content/projects/geobench.md
   - repo: kacperzaleski/graphrag-explorer
     slug: bankgraphexplorer
   - repo: kacperzaleski/practical-work-CT2PET

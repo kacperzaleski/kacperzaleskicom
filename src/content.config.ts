@@ -18,14 +18,15 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       slug: z.string(),
-      repo: z.string(),
-      repoUrl: z.url(),
+      repo: z.string().optional(),
+      repoUrl: z.url().optional(),
       title: z.string(),
       tagline: z.string(),
       status: z.enum(["live", "demo", "wip", "archived"]),
       featured: z.boolean(),
       tags: z.array(z.string()),
       demoUrl: z.url().optional(),
+      demoLabel: z.string().optional(),
       screenshot: image().optional(),
       screenshotFit: z.enum(["cover", "contain"]),
       screenshotAlt: z.string().optional(),
@@ -39,6 +40,7 @@ const projects = defineCollection({
           tagline: z.string().optional(),
           body: z.string().optional(),
           screenshotAlt: z.string().optional(),
+          demoLabel: z.string().optional(),
         })
         .optional(),
     }),

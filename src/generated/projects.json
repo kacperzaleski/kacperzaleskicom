@@ -14,9 +14,7 @@
       "medical imaging",
       "MONAI"
     ],
-    "screenshot": "../assets/projects/ct2pet.png",
-    "screenshotFit": "contain",
-    "screenshotAlt": "Grid of CT slices next to PET predictions from several models (posterior mean, CPDM, concat-diffusion, concat-flow, PMRF) and the ground-truth PET",
+    "screenshotFit": "cover",
     "language": "Python",
     "stars": 0,
     "pushedAt": "2026-07-27T11:01:44Z",
@@ -24,8 +22,61 @@
     "de": {
       "title": "CT-zu-PET-Übersetzung auf autoPET",
       "tagline": "PET aus CT erzeugen: Ablation von Diffusions- und Flow-Modellen im latenten und im Pixelraum",
-      "body": "Die Aufgabe: aus CT-Aufnahmen des autoPET-Datensatzes die zugehörigen PET-Bilder erzeugen. Ich habe dafür eine Ablation verschiedener Konfigurationen von Diffusions- und Flow-Modellen im latenten und im Pixelraum durchgeführt: das latente Diffusionsmodell CPDM (WACV 2025), eine einfachere konditionierte latente Diffusion und zwei Rectified-Flow-Modelle im Pixelraum, darunter Posterior-Mean Rectified Flow (PMRF), mit einem Posterior-Mean-U-Net als Referenz. Dazu habe ich meine Bachelorarbeit an der JKU geschrieben.",
-      "screenshotAlt": "Raster aus CT-Schnitten neben PET-Vorhersagen mehrerer Modelle (Posterior Mean, CPDM, Concat-Diffusion, Concat-Flow, PMRF) und der echten PET-Aufnahme"
+      "body": "Die Aufgabe: aus CT-Aufnahmen des autoPET-Datensatzes die zugehörigen PET-Bilder erzeugen. Ich habe dafür eine Ablation verschiedener Konfigurationen von Diffusions- und Flow-Modellen im latenten und im Pixelraum durchgeführt: das latente Diffusionsmodell CPDM (WACV 2025), eine einfachere konditionierte latente Diffusion und zwei Rectified-Flow-Modelle im Pixelraum, darunter Posterior-Mean Rectified Flow (PMRF), mit einem Posterior-Mean-U-Net als Referenz. Dazu habe ich meine Bachelorarbeit an der JKU geschrieben."
+    }
+  },
+  {
+    "slug": "einsteinml",
+    "repo": "kacperzaleski/EinsteinML",
+    "repoUrl": "https://github.com/kacperzaleski/EinsteinML",
+    "title": "EinsteinML",
+    "tagline": "The JKU AI curriculum as a pixel-art game map that finds your knowledge gaps",
+    "status": "wip",
+    "featured": false,
+    "tags": [
+      "LLM",
+      "education",
+      "knowledge graph",
+      "FastAPI",
+      "React",
+      "MCP"
+    ],
+    "screenshot": "../assets/projects/einsteinml.png",
+    "screenshotFit": "cover",
+    "screenshotAlt": "Pixel-art world map from EinsteinML with three regions, The Deep Forest, Council City and Guild Hall, joined by a path",
+    "language": "Python",
+    "stars": 0,
+    "pushedAt": "2026-12-21T09:34:40Z",
+    "body": "A study assistant for the AI degrees at JKU Linz, built by a team of two. It\nshows 293 courses as a game map. An LLM asks questions based on the learning\noutcomes, and gaps feed into quizzes and a study plan.",
+    "de": {
+      "tagline": "Das AI-Curriculum der JKU als Pixel-Art-Spielkarte, die Wissenslücken findet",
+      "body": "Ein Lernassistent für die AI-Studien an der JKU Linz, zu zweit entwickelt. Er zeigt 293 Lehrveranstaltungen als Spielkarte. Ein LLM stellt Fragen zu den Lernzielen, und Lücken fließen in Quizze und einen Lernplan ein.",
+      "screenshotAlt": "Pixel-Art-Weltkarte aus EinsteinML mit drei Regionen, The Deep Forest, Council City und Guild Hall, verbunden durch einen Weg"
+    }
+  },
+  {
+    "slug": "geobench",
+    "title": "geobench",
+    "tagline": "Do AI models know, see or click the right country on a blank map?",
+    "status": "wip",
+    "featured": false,
+    "tags": [
+      "benchmark",
+      "vision-language models",
+      "geography",
+      "Playwright"
+    ],
+    "demoUrl": "https://geobench.kacperzaleski.com",
+    "demoLabel": "Take the quiz",
+    "screenshotFit": "cover",
+    "language": "Python",
+    "stars": 0,
+    "pushedAt": "2026-12-12",
+    "body": "A benchmark that asks vision-language models to click a named country on a blank\nmap. Separate tasks show whether a miss comes from knowledge, vision or\npointing. The public quiz collects human answers to compare against.",
+    "de": {
+      "tagline": "Kennen, sehen oder treffen AI-Modelle das richtige Land auf einer leeren Karte?",
+      "body": "Ein Benchmark, der Vision-Language-Modelle auf einer leeren Karte ein Land anklicken lässt. Getrennte Aufgaben zeigen, ob ein Fehler am Wissen, am Sehen oder am Zielen liegt. Das öffentliche Quiz sammelt Antworten von Menschen zum Vergleich.",
+      "demoLabel": "Zum Quiz"
     }
   },
   {

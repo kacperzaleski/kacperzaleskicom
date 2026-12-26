@@ -43,7 +43,7 @@ const updated = p.pushedAt
 ---
 
 <article class:list={["card", { large }]}>
-  <div class:list={["media", p.screenshotFit]}>
+  <div class:list={["media", p.screenshotFit, { art: !p.screenshot && Art }]}>
     {p.screenshot ? (
       <Image
         src={p.screenshot}
@@ -99,15 +99,17 @@ const updated = p.pushedAt
     <p class="links">
       {p.demoUrl && (
         <a class="button primary" href={p.demoUrl}>
-          {t("projects.demo")}
+          {de?.demoLabel ?? p.demoLabel ?? t("projects.demo")}
         </a>
       )}
-      <a
-        class:list={["button", { primary: !p.demoUrl && large }]}
-        href={p.repoUrl}
-      >
-        {t("projects.code")}
-      </a>
+      {p.repoUrl && (
+        <a
+          class:list={["button", { primary: !p.demoUrl && large }]}
+          href={p.repoUrl}
+        >
+          {t("projects.code")}
+        </a>
+      )}
     </p>
   </div>
 </article>
@@ -150,13 +152,9 @@ const updated = p.pushedAt
     object-fit: contain;
     padding: 0.5rem;
   }
-  /* Wide figures on the lead card keep their own shape, no black bars. */
-  .large .media.contain {
+  /* A drawing on the lead card keeps its own wide shape. */
+  .large .media.art {
     aspect-ratio: auto;
-    background: #ffffff;
-  }
-  .large .media.contain img {
-    height: auto;
   }
   .placeholder {
     height: 100%;

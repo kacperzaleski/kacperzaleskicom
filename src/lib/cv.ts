@@ -130,13 +130,19 @@ function formatDate(d: string, lang: Lang): string {
   return m ? `${MONTHS[lang][Number(m) - 1]} ${y}` : (y ?? d);
 }
 
-/** "Jun 2024 – Dec 2024", "Jul 2021", "2026 – present" / "2026 – heute". */
+/**
+ * "Jun 2024 – Dec 2024", "Jul 2021", "2026 – present" / "2026 – heute".
+ * Not started yet: "from Feb 2027" / "ab Feb 2027" (the daily rebuild flips it).
+ */
 export function formatSpan(
   start: string,
   end: string | undefined,
   lang: Lang = "en",
 ): string {
   if (end === start) return formatDate(start, lang);
-  const present = useTranslations(lang)("cv.present");
+  const t = useTranslations(lang);
+  const now = new Date().toISOString().slice(0, 7);
+  if (start > now) return `${t("cv.from")} ${formatDate(start, lang)}`;
+  const present = t("cv.present");
   return `${formatDate(start, lang)} – ${end ? formatDate(end, lang) : present}`;
 }

@@ -269,21 +269,21 @@ export function renderCvPdf(
     });
   doc.moveDown(0.3);
 
-  section(t("cv.experience"));
-  for (const e of cv.experience)
-    entry({
-      when: formatSpan(e.start, e.end, lang),
-      title: e.title,
-      where: [e.org, e.location].filter(Boolean).join(", "),
-      bullets: e.highlights,
-    });
-
   section(t("cv.education"));
   for (const e of cv.education)
     entry({
       when: formatSpan(e.start, e.end, lang),
       title: e.degree,
       where: [e.institution, e.location].filter(Boolean).join(", "),
+      bullets: e.highlights,
+    });
+
+  section(t("cv.experience"));
+  for (const e of cv.experience)
+    entry({
+      when: formatSpan(e.start, e.end, lang),
+      title: e.title,
+      where: [e.org, e.location].filter(Boolean).join(", "),
       bullets: e.highlights,
     });
 
