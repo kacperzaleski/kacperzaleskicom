@@ -175,15 +175,12 @@ importers:
       '@fontsource-variable/brygada-1918':
         specifier: ^6.0.0
         version: 6.0.0
-      '@fontsource/bricolage-grotesque':
-        specifier: ^5.3.0
-        version: 5.3.0
+      '@fontsource/brygada-1918':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/lato':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/noto-sans':
-        specifier: ^5.3.0
-        version: 5.3.0
       astro:
         specifier: ^7.4.5
         version: 7.4.5(@types/node@24.19.2)(yaml@2.9.1)
@@ -514,14 +511,11 @@ packages:
   '@fontsource-variable/brygada-1918@6.0.0':
     resolution: {integrity: sha512-EhHtjXHDlMMQrpzCdnlcIh40tn+5IHzY/N6SHOsCBPPwUtVJF1XLdm+twfiVgbocc8JxVF4iogBgGQpM4hkv/g==}
 
-  '@fontsource/bricolage-grotesque@5.3.0':
-    resolution: {integrity: sha512-MdOVb/5in11IfN/IQJOExMuu6AroCIQbirl0yX7NUvKk+h0HYIKfGaVAXRS/gCPil4aFxWhjZnOw28tUwv7tFw==}
+  '@fontsource/brygada-1918@5.3.1':
+    resolution: {integrity: sha512-79zoeBKOpMD2W3y3Imh8eHoFCDfWHV+Aw/znmuAKdsJg2mwHxLJhk7h62FBnD0vEvg7tsH5DRL7VK2bjaTeIvA==}
 
   '@fontsource/lato@5.3.1':
     resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
-
-  '@fontsource/noto-sans@5.3.0':
-    resolution: {integrity: sha512-fBCog2PY7DiVVTEEqtI/Qdinx/knobHYfoGpjFXdfBX5RoJaBp1Prw2G75p0OIsdlMZg3cLo0c+YbIUYOxnQJw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2784,11 +2778,9 @@ snapshots:
 
   '@fontsource-variable/brygada-1918@6.0.0': {}
 
-  '@fontsource/bricolage-grotesque@5.3.0': {}
+  '@fontsource/brygada-1918@5.3.1': {}
 
   '@fontsource/lato@5.3.1': {}
-
-  '@fontsource/noto-sans@5.3.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

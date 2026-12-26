@@ -1,34 +1,5 @@
 [
   {
-    "slug": "bankgraphexplorer",
-    "repo": "kacperzaleski/graphrag-explorer",
-    "repoUrl": "https://github.com/kacperzaleski/graphrag-explorer",
-    "title": "BankGraphExplorer",
-    "tagline": "Who owns whom in Austrian banking, as a knowledge graph you can explore and ask questions",
-    "status": "archived",
-    "featured": true,
-    "tags": [
-      "knowledge graph",
-      "GraphRAG",
-      "LLM",
-      "Neo4j",
-      "FastAPI",
-      "React"
-    ],
-    "screenshot": "../assets/projects/bankgraphexplorer.png",
-    "screenshotFit": "cover",
-    "screenshotAlt": "BankGraphExplorer showing BAWAG Group's ownership graph, with an entity card listing owners, stakes and source quotes",
-    "language": "Python",
-    "stars": 0,
-    "pushedAt": "2026-11-06T12:04:09Z",
-    "body": "22 Wikipedia articles about Austrian banks, their owners and regulators, turned\ninto a knowledge graph by an LLM. Every fact links back to the sentence it came\nfrom. Hybrid graph + vector RAG answers questions with citations, and a\nreproducible evaluation compares graph mode against plain vector RAG.",
-    "de": {
-      "tagline": "Wer besitzt wen im österreichischen Bankwesen: ein Knowledge Graph zum Erkunden und Befragen",
-      "body": "22 Wikipedia-Artikel über österreichische Banken, ihre Eigentümer und Aufsichtsbehörden, von einem LLM in einen Knowledge Graph umgewandelt. Jede Aussage verweist auf den Satz, aus dem sie stammt. Hybrides Graph- und Vektor-RAG beantwortet Fragen mit Quellenangaben, und eine reproduzierbare Evaluation vergleicht den Graph-Modus mit reinem Vektor-RAG.",
-      "screenshotAlt": "BankGraphExplorer mit dem Eigentümer-Graphen der BAWAG Group und einer Entitätskarte mit Eigentümern, Anteilen und Quellzitaten"
-    }
-  },
-  {
     "slug": "ct2pet",
     "repo": "kacperzaleski/practical-work-CT2PET",
     "repoUrl": "https://github.com/kacperzaleski/practical-work-CT2PET",
@@ -55,6 +26,35 @@
       "tagline": "PET aus CT erzeugen: Ablation von Diffusions- und Flow-Modellen im latenten und im Pixelraum",
       "body": "Die Aufgabe: aus CT-Aufnahmen des autoPET-Datensatzes die zugehörigen PET-Bilder erzeugen. Ich habe dafür eine Ablation verschiedener Konfigurationen von Diffusions- und Flow-Modellen im latenten und im Pixelraum durchgeführt: das latente Diffusionsmodell CPDM (WACV 2025), eine einfachere konditionierte latente Diffusion und zwei Rectified-Flow-Modelle im Pixelraum, darunter Posterior-Mean Rectified Flow (PMRF), mit einem Posterior-Mean-U-Net als Referenz. Dazu habe ich meine Bachelorarbeit an der JKU geschrieben.",
       "screenshotAlt": "Raster aus CT-Schnitten neben PET-Vorhersagen mehrerer Modelle (Posterior Mean, CPDM, Concat-Diffusion, Concat-Flow, PMRF) und der echten PET-Aufnahme"
+    }
+  },
+  {
+    "slug": "bankgraphexplorer",
+    "repo": "kacperzaleski/graphrag-explorer",
+    "repoUrl": "https://github.com/kacperzaleski/graphrag-explorer",
+    "title": "BankGraphExplorer",
+    "tagline": "Who owns whom in Austrian banking, as a knowledge graph you can explore and ask questions",
+    "status": "archived",
+    "featured": false,
+    "tags": [
+      "knowledge graph",
+      "GraphRAG",
+      "LLM",
+      "Neo4j",
+      "FastAPI",
+      "React"
+    ],
+    "screenshot": "../assets/projects/bankgraphexplorer.png",
+    "screenshotFit": "cover",
+    "screenshotAlt": "BankGraphExplorer showing BAWAG Group's ownership graph, with an entity card listing owners, stakes and source quotes",
+    "language": "Python",
+    "stars": 0,
+    "pushedAt": "2026-11-06T12:04:09Z",
+    "body": "22 Wikipedia articles about Austrian banks, their owners and regulators, turned\ninto a knowledge graph by an LLM. Every fact links back to the sentence it came\nfrom. Hybrid graph + vector RAG answers questions with citations, and a\nreproducible evaluation compares graph mode against plain vector RAG.",
+    "de": {
+      "tagline": "Wer besitzt wen im österreichischen Bankwesen: ein Knowledge Graph zum Erkunden und Befragen",
+      "body": "22 Wikipedia-Artikel über österreichische Banken, ihre Eigentümer und Aufsichtsbehörden, von einem LLM in einen Knowledge Graph umgewandelt. Jede Aussage verweist auf den Satz, aus dem sie stammt. Hybrides Graph- und Vektor-RAG beantwortet Fragen mit Quellenangaben, und eine reproduzierbare Evaluation vergleicht den Graph-Modus mit reinem Vektor-RAG.",
+      "screenshotAlt": "BankGraphExplorer mit dem Eigentümer-Graphen der BAWAG Group und einer Entitätskarte mit Eigentümern, Anteilen und Quellzitaten"
     }
   },
   {

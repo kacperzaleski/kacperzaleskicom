@@ -34,6 +34,9 @@ profile:
     Gesundheitswesen.
 
 experience:
+  - start: 2026-11
+    title: AI Engineer
+    org: Oktami Labs
   - start: 2025-03
     title: Tutor
     org:
@@ -167,13 +170,11 @@ projects:
           Graph mit 726 Entitäten und 585 Relationen überführt; jeder Fakt ist
           in seinem Quellsatz verankert.
       - en: >-
-          Implemented hybrid retrieval (vector + BM25 with rank fusion, graph
-          paths, reranker) with cited answers, plus PageRank, community
-          detection and a path finder in a React explorer.
+          Hybrid retrieval (vector + BM25, graph paths, reranker) with cited
+          answers; PageRank and path finder in React.
         de: >-
-          Hybrides Retrieval (Vektor + BM25 mit Rank Fusion, Graphpfade,
-          Reranker) mit Quellenangaben, dazu PageRank, Community Detection und
-          ein Pfadfinder in einem React-Explorer.
+          Hybrides Retrieval (Vektor + BM25, Graphpfade, Reranker) mit
+          Quellenangaben; PageRank und Pfadsuche in React.
       - en: >-
           Ran a pre-registered, paired evaluation against plain vector RAG with
           a cross-provider LLM judge, bootstrap CIs and McNemar’s test; covered
@@ -196,11 +197,11 @@ projects:
           Rectified Flow inkl. PMRF) und einer U-Net-Baseline auf dem
           autoPET-Datensatz mit einheitlicher Evaluation.
       - en: >-
-          PMRF reached the best realism (FID 42.0, KID 0.008, 4.6× lower KID
-          than the U-Net) while keeping the best SSIM of all generators.
+          PMRF reached the best realism (FID 42.0, 4.6× lower KID than the
+          U-Net) with the best SSIM of all generators.
         de: >-
-          PMRF erreichte den höchsten Realismus (FID 42,0, KID 0,008, 4,6×
-          niedrigere KID als das U-Net) bei der besten SSIM aller Generatoren.
+          PMRF erreichte den höchsten Realismus (FID 42,0, 4,6× niedrigere KID
+          als das U-Net) bei der besten SSIM aller Generatoren.
 
 skills:
   - group: { en: Programming, de: Programmiersprachen }
@@ -256,17 +257,19 @@ volunteering:
         Hauptansprechperson für AI-Studierende am JKU-Campus Wien:
         Studienberatung und Veranstaltungen (AI Vienna Orientation Days).
   - start: "2011"
-    title: { en: Scouts, de: Pfadfinder }
-    org: { en: Vienna, de: Wien }
+    title: { en: Scout leader, de: Pfadfinderleiter }
+    org:
+      {
+        en: "Austrian Scout Association, Vienna",
+        de: "Pfadfinder und Pfadfinderinnen Österreichs, Wien",
+      }
     text:
       en: >-
-        Youth mentoring, group website and Microsoft 365 admin, contributions
-        to SCOREG (the Austrian Scout Association’s national membership
-        platform).
+        Youth mentoring, group website and Microsoft 365 administration,
+        contributions to SCOREG (national membership platform).
       de: >-
         Jugendbetreuung, Gruppen-Website und Microsoft-365-Administration,
-        Beiträge zu SCOREG (der österreichweiten Mitgliederplattform der
-        Pfadfinder und Pfadfinderinnen Österreichs).
+        Beiträge zu SCOREG (österreichweite Mitgliederplattform).
 
 interests:
   en: Skiing and outdoor activities.

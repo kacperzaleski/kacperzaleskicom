@@ -2,7 +2,6 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import logoSvg from "~/assets/brand/kz-logo.svg?raw";
 
 /**
  * Open Graph images (1200x630 PNG), rendered at build time.
@@ -105,18 +104,18 @@ const FONTS = [
   {
     name: "Display",
     data: font(
-      "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff",
+      "@fontsource/brygada-1918/files/brygada-1918-latin-700-normal.woff",
     ),
     weight: 700 as const,
   },
   {
     name: "Body",
-    data: font("@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff"),
+    data: font("@fontsource/lato/files/lato-latin-400-normal.woff"),
     weight: 400 as const,
   },
   {
     name: "Body",
-    data: font("@fontsource/noto-sans/files/noto-sans-latin-600-normal.woff"),
+    data: font("@fontsource/lato/files/lato-latin-700-normal.woff"),
     weight: 600 as const,
   },
 ];
@@ -124,41 +123,41 @@ const FONTS = [
 const W = 1200;
 const H = 630;
 const C = {
-  bg: "#0b1020", // logo navy
-  text: "#f5f0f4",
-  muted: "#b7b0c4",
-  accent: "#ff2fb9", // logo magenta
+  bg: "#1e4a38",
+  record: "#143428",
+  groove: "#3c765a",
+  text: "#f4f6ea",
+  muted: "#c6d4c4",
+  accent: "#ff8a4c",
+  dark: "#12261d",
 };
 
-/** Same idea as Waves.astro: stacked sine lines, as an SVG data URL. */
-function wavesDataUrl(): string {
-  const h = 220;
-  const lines = 9;
-  const paths: string[] = [];
-  for (let i = 0; i < lines; i++) {
-    const t = i / (lines - 1);
-    const base = h * (0.2 + 0.6 * t);
-    const amp = 26 * (0.55 + 0.45 * Math.sin(Math.PI * t));
-    const phase = i * 0.9;
-    let d = "";
-    for (let x = 0; x <= W; x += 12) {
-      const y =
-        base +
-        amp * Math.sin((x / W) * Math.PI * 4 + phase) +
-        amp * 0.28 * Math.sin((x / W) * Math.PI * 8 + phase * 1.7);
-      d += `${x === 0 ? "M" : "L"}${x} ${y.toFixed(1)}`;
-    }
-    const op = (0.25 + 0.75 * Math.sin(Math.PI * t) ** 2).toFixed(2);
-    paths.push(
-      `<path d="${d}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-opacity="${op}"/>`,
-    );
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${paths.join("")}</svg>`;
+/** The landing page in one still: the walker on the record. */
+function recordDataUrl(): string {
+  const R = 400;
+  const cx = 890;
+  const cy = 640;
+  const grooves = Array.from(
+    { length: 17 },
+    (_, i) =>
+      `<circle cx="${cx}" cy="${cy}" r="${R * (0.94 - i * 0.034)}" stroke="${C.groove}" stroke-width="1.5"/>`,
+  ).join("");
+  const kz = "M92 376V136M256 136L92 256L256 376L420 136H256M256 376H420";
+  const points =
+    "M92 136h.1M92 256h.1M92 376h.1M256 136h.1M256 376h.1M420 136h.1M420 376h.1M338 256h.1";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M930 262L1010 120L1046 158L1076 118L1160 340" fill="${C.groove}" stroke="${C.text}" stroke-width="4"/>
+<circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.record}" stroke="${C.text}" stroke-width="4"/>${grooves}
+<circle cx="${cx}" cy="${cy}" r="128" fill="${C.accent}"/>
+<g transform="translate(${cx - 72} ${cy - 122}) scale(.28)"><path d="${kz}" stroke="${C.dark}" stroke-width="36"/><path d="${points}" stroke="${C.text}" stroke-width="66"/></g>
+<g stroke="${C.text}" stroke-width="6.5"><path d="M892 184L870 210L852 236H843M892 184L908 210L926 232H917M892 184L888 138M888 144L868 160L852 152M888 144L906 162L900 182"/><circle cx="885" cy="116" r="15" fill="${C.bg}"/></g>
+<path d="M865 116A20 20 0 0 1 905 113" stroke="${C.accent}" stroke-width="5.5"/><path d="M893 113v9" stroke="${C.accent}" stroke-width="10"/><circle cx="877" cy="115" r="2.6" fill="${C.text}"/>
+</g></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
-const LOGO = `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString("base64")}`;
-const WAVES = wavesDataUrl();
+const RECORD = recordDataUrl();
 
 // Minimal element helper so we don't need React/JSX for satori.
 type Node = { type: string; props: Record<string, unknown> };
@@ -184,12 +183,12 @@ export async function renderOg(page: OgPage): Promise<Uint8Array<ArrayBuffer>> {
     [
       el(
         "img",
-        { position: "absolute", left: 0, bottom: 10, width: W, height: 220 },
+        { position: "absolute", left: 0, top: 0, width: W, height: H },
         undefined,
         {
-          src: WAVES,
+          src: RECORD,
           width: W,
-          height: 220,
+          height: H,
         },
       ),
       el(
@@ -206,8 +205,6 @@ export async function renderOg(page: OgPage): Promise<Uint8Array<ArrayBuffer>> {
               fontSize: 28,
               fontWeight: 600,
               color: C.accent,
-              letterSpacing: 1,
-              textTransform: "uppercase",
             },
             page.eyebrow,
           ),
@@ -225,7 +222,8 @@ export async function renderOg(page: OgPage): Promise<Uint8Array<ArrayBuffer>> {
                       : 120,
               fontWeight: 700,
               color: C.text,
-              letterSpacing: -3,
+              letterSpacing: -2,
+              maxWidth: 640,
               lineHeight: 1.05,
               marginTop: 8,
             },
@@ -237,7 +235,7 @@ export async function renderOg(page: OgPage): Promise<Uint8Array<ArrayBuffer>> {
               fontSize: 34,
               color: C.muted,
               marginTop: 24,
-              maxWidth: 900,
+              maxWidth: 430,
               lineHeight: 1.35,
             },
             page.subtitle,
@@ -245,17 +243,11 @@ export async function renderOg(page: OgPage): Promise<Uint8Array<ArrayBuffer>> {
         ],
       ),
       el(
-        "img",
-        { position: "absolute", top: 56, right: 72, width: 112, height: 112 },
-        undefined,
-        { src: LOGO, width: 112, height: 112 },
-      ),
-      el(
         "div",
         {
           position: "absolute",
-          right: 80,
-          bottom: 40,
+          left: 80,
+          bottom: 48,
           fontSize: 26,
           fontWeight: 600,
           color: C.text,

@@ -38,6 +38,7 @@ src/
   pages/og/[slug].png.ts       Social preview images, built at build time
   lib/cv.ts, lib/cv-pdf.ts     CV loader/validation and PDF renderer
   lib/og.ts                    OG image list + renderer
+  components/project-art/      Drawings for projects without a screenshot (<slug>.astro)
   scripts/walker.ts            The stick person on the record (canvas)
   scripts/walker-scenery.ts    What is on the record: edit SCENES to change the story
   styles/global.css            Colours, fonts, base styles (tokens at the top)

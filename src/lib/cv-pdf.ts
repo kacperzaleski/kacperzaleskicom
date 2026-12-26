@@ -19,20 +19,17 @@ const font = (pkg: string, file: string) =>
 // punctuation (– ’ …). assertGlyphs() fails the build if text needs more.
 
 const FONTS = {
-  body: font("noto-sans", "noto-sans-latin-400-normal.woff"),
-  bodyItalic: font("noto-sans", "noto-sans-latin-400-italic.woff"),
-  bodyBold: font("noto-sans", "noto-sans-latin-600-normal.woff"),
-  display: font(
-    "bricolage-grotesque",
-    "bricolage-grotesque-latin-700-normal.woff",
-  ),
+  body: font("lato", "lato-latin-400-normal.woff"),
+  bodyItalic: font("lato", "lato-latin-400-italic.woff"),
+  bodyBold: font("lato", "lato-latin-700-normal.woff"),
+  display: font("brygada-1918", "brygada-1918-latin-700-normal.woff"),
 };
 
 const C = {
-  text: "#1c1419",
-  muted: "#6b5a65",
-  accent: "#c2187a",
-  rule: "#ead9e3",
+  text: "#12261d",
+  muted: "#43574c",
+  accent: "#b8460f",
+  rule: "#b9c7bd",
 };
 
 const BODY = 9.2;
@@ -65,43 +62,6 @@ function assertGlyphs(doc: Doc, cv: CV) {
         "Add the matching fontsource subset (e.g. latin-ext) in src/lib/cv-pdf.ts.",
     );
   }
-}
-
-function wave(doc: Doc, x: number, y: number, w: number) {
-  const seg = w / 3;
-  const a = 3;
-  doc
-    .save()
-    .lineWidth(1.6)
-    .strokeColor(C.accent)
-    .lineCap("round")
-    .moveTo(x, y)
-    .bezierCurveTo(
-      x + seg * 0.35,
-      y - a * 2,
-      x + seg * 0.65,
-      y - a * 2,
-      x + seg,
-      y,
-    )
-    .bezierCurveTo(
-      x + seg * 1.35,
-      y + a * 2,
-      x + seg * 1.65,
-      y + a * 2,
-      x + seg * 2,
-      y,
-    )
-    .bezierCurveTo(
-      x + seg * 2.35,
-      y - a * 2,
-      x + seg * 2.65,
-      y - a * 2,
-      x + seg * 3,
-      y,
-    )
-    .stroke()
-    .restore();
 }
 
 export function renderCvPdf(
@@ -176,12 +136,7 @@ export function renderCvPdf(
     ensure(60);
     doc.moveDown(0.45);
     const y = doc.y;
-    wave(doc, left, y + 7, 26);
-    doc
-      .font("display")
-      .fontSize(13)
-      .fillColor(C.text)
-      .text(title, left + 36, y);
+    doc.font("display").fontSize(15).fillColor(C.accent).text(title, left, y);
     doc.moveDown(0.35);
   };
 
