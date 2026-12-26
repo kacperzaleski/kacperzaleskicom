@@ -206,26 +206,14 @@ const timelines = [
     margin-top: clamp(2.5rem, 6vw, 3.5rem);
   }
   h2 {
-    font-size: 1.35rem;
+    font-size: 1.75rem;
     margin: 0 0 1.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  /* Small wave mark before each section heading. */
-  h2::before {
-    content: "";
-    flex: none;
-    width: 2rem;
-    height: 0.6rem;
-    background: var(--accent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 10'%3E%3Cpath d='M1 5 C 5 0, 9 0, 12 5 S 19 10, 22 5 S 28 0, 31 5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
+    color: var(--accent);
   }
   h3 {
     font-family: var(--font-sans);
     font-size: 1.08rem;
-    font-weight: 650;
+    font-weight: 700;
     letter-spacing: 0;
     line-height: 1.4;
     margin: 0;
@@ -317,7 +305,7 @@ const timelines = [
   .project {
     padding: 1.4rem 1.5rem 1.25rem;
     border: 1px solid var(--border);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     background: var(--surface);
   }
   .project h3 {
@@ -359,7 +347,7 @@ const timelines = [
     font-size: 0.85rem;
     line-height: 1.5;
     padding: 0.1rem 0.65rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
   }
 
@@ -393,7 +381,7 @@ const timelines = [
     gap: 0.75rem 2.5rem;
   }
   .spoken strong {
-    font-weight: 650;
+    font-weight: 700;
   }
   .spoken span {
     color: var(--muted);
@@ -405,7 +393,7 @@ const timelines = [
   }
   .interests strong {
     color: var(--text);
-    font-weight: 650;
+    font-weight: 700;
   }
 
   @media (max-width: 40rem) {

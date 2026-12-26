@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import Waves from "~/components/Waves.astro";
 import {
   localeStaticPaths,
   localize,
@@ -17,9 +16,7 @@ const t = useTranslations(lang);
 <BaseLayout jsonLd={[websiteSchema(lang), personSchema(lang)]}>
   <section class="hero">
     <div class="container">
-      <p class="eyebrow">{t("home.eyebrow")}</p>
       <h1>Kacper Zaleski</h1>
-      <p class="lede">{t("home.lede")}</p>
       <div class="actions">
         <a class="button primary" href={localize("/projects", lang)}>
           {t("home.ctaProjects")}
@@ -29,39 +26,20 @@ const t = useTranslations(lang);
         </a>
       </div>
     </div>
-    <div class="hero-waves">
-      <Waves lines={12} amplitude={30} height={260} />
-    </div>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-top: clamp(3.5rem, 10vw, 7rem);
+    padding-block: clamp(3.5rem, 12vw, 9rem);
   }
-  .lede {
-    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-    color: var(--muted);
-    max-width: 38rem;
-    margin: 0 0 2rem;
+  h1 {
+    font-size: clamp(3.4rem, 11vw, 8rem);
+    margin-bottom: 2rem;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-  }
-  .hero-waves {
-    margin-top: clamp(2.5rem, 6vw, 4rem);
-    height: clamp(150px, 22vw, 260px);
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 12%,
-      #000 88%,
-      transparent
-    );
-  }
-  .hero-waves :global(svg) {
-    height: 100%;
   }
 </style>
