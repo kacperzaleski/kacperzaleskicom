@@ -83,8 +83,11 @@ const ui = {
     "site.title": "Kacper Zaleski – AI / Machine Learning Engineer in Vienna",
     "site.description":
       "Kacper Zaleski is an AI / machine learning engineer in Vienna and M.Sc. AI student at JKU Linz: deep learning, medical imaging, knowledge graphs.",
+    "walker.pause": "Pause",
+    "walker.play": "Play",
     "home.ctaProjects": "See projects",
     "home.ctaCv": "Read CV",
+    "home.index": "Pages",
     "cv.title": "CV",
     "cv.description":
       "CV of Kacper Zaleski, AI / machine learning engineer in Vienna: experience at MedUni Vienna, Raiffeisen Bank International and JKU Linz, GraphRAG and medical imaging projects, skills. PDF included.",
@@ -157,8 +160,11 @@ const ui = {
     "site.title": "Kacper Zaleski – AI / Machine Learning Engineer in Wien",
     "site.description":
       "Kacper Zaleski, AI / Machine Learning Engineer in Wien, Masterstudium AI an der JKU Linz: Deep Learning, medizinische Bildgebung, Knowledge Graphs.",
+    "walker.pause": "Pause",
+    "walker.play": "Abspielen",
     "home.ctaProjects": "Projekte ansehen",
     "home.ctaCv": "Lebenslauf lesen",
+    "home.index": "Seiten",
     "cv.title": "Lebenslauf",
     "cv.description":
       "Lebenslauf von Kacper Zaleski, AI / Machine Learning Engineer in Wien: Erfahrung an der MedUni Wien und bei Raiffeisen Bank International, JKU Linz. Mit PDF.",

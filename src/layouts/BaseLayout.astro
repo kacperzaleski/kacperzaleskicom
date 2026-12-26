@@ -2,6 +2,7 @@
 import "~/styles/global.css";
 import SiteHeader from "~/components/SiteHeader.astro";
 import SiteFooter from "~/components/SiteFooter.astro";
+import Walker from "~/components/Walker.astro";
 import { SITE } from "~/consts";
 import { ogImageFor } from "~/lib/og";
 import { publicPath } from "~/lib/path";
@@ -29,6 +30,8 @@ interface Props {
   ogImagePath?: string;
   /** schema.org structured data for this page (see src/lib/seo.ts). */
   jsonLd?: Record<string, unknown>[];
+  /** Show the walker: big on the landing page, or docked at the side. */
+  walker?: "hero" | "dock";
 }
 
 const path = publicPath(Astro.url.pathname);
@@ -37,6 +40,7 @@ const {
   langLinks,
   ogImagePath,
   jsonLd,
+  walker,
 } = Astro.props;
 const t = useTranslations(lang);
 const {
@@ -117,7 +121,8 @@ const alternates = isSingleLanguage(basePath(path))
       <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
     )}
   </head>
-  <body>
+  <body class={walker && `walker-${walker}`}>
+    {walker && <Walker mode={walker} lang={lang} />}
     <a class="skip-link" href="#main">
       {t("skip")}
     </a>

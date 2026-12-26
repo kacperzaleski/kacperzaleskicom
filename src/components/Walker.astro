@@ -1,0 +1,75 @@
+---
+/**
+ * The walker on the record (see src/scripts/walker.ts). Fixed behind the page,
+ * decorative. "hero" starts big and docks on scroll, "dock" is the side strip.
+ */
+import { useTranslations, type Lang } from "~/i18n";
+
+interface Props {
+  mode: "hero" | "dock";
+  lang: Lang;
+}
+const { mode, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<canvas
+  class:list={["walker", mode]}
+  data-mode={mode}
+  aria-hidden="true"
+></canvas>
+<button
+  type="button"
+  class:list={["walker-toggle", mode]}
+  data-pause={t("walker.pause")}
+  data-play={t("walker.play")}
+  hidden
+></button>
+
+<script>
+  import { startWalker } from "~/scripts/walker";
+
+  const canvas = document.querySelector<HTMLCanvasElement>("canvas.walker");
+  const button = document.querySelector<HTMLButtonElement>(".walker-toggle");
+  if (canvas && button) startWalker(canvas, button);
+</script>
+
+<style>
+  .walker {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .walker-toggle {
+    position: fixed;
+    right: 0.5rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font: 700 0.95rem var(--font-sans);
+    cursor: pointer;
+  }
+  .walker-toggle[hidden] {
+    display: none;
+  }
+  /* Subpages on small screens need the width for reading. */
+  @media (max-width: 47.99rem) {
+    .dock {
+      display: none;
+    }
+  }
+  @media print {
+    .walker,
+    .walker-toggle {
+      display: none;
+    }
+  }
+</style>

@@ -61,6 +61,9 @@ const isActive = (href: string) =>
 </header>
 
 <style>
+  .site-header {
+    container-type: inline-size;
+  }
   .bar {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -82,7 +85,8 @@ const isActive = (href: string) =>
     align-items: center;
     gap: 0.5rem;
   }
-  @media (max-width: 40rem) {
+  /* Container, not viewport: the walker strip makes the header narrower. */
+  @container (max-width: 44rem) {
     .bar {
       grid-template-columns: 1fr auto;
       grid-template-areas:

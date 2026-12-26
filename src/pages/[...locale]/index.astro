@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import { NAV } from "~/consts";
 import {
   localeStaticPaths,
   localize,
@@ -13,10 +14,13 @@ const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
 ---
 
-<BaseLayout jsonLd={[websiteSchema(lang), personSchema(lang)]}>
-  <section class="hero">
+<BaseLayout walker="hero" jsonLd={[websiteSchema(lang), personSchema(lang)]}>
+  <section class="hero" data-walker-stage>
     <div class="container">
-      <h1>Kacper Zaleski</h1>
+      <h1>
+        Kacper <br />
+        Zaleski
+      </h1>
       <div class="actions">
         <a class="button primary" href={localize("/projects", lang)}>
           {t("home.ctaProjects")}
@@ -27,19 +31,71 @@ const t = useTranslations(lang);
       </div>
     </div>
   </section>
+
+  <nav class="index" aria-label={t("home.index")}>
+    <ul class="container">
+      {NAV.filter(({ href }) => href !== "/").map(({ href, key }) => (
+        <li>
+          <a href={localize(href, lang)}>{t(key)}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: clamp(3.5rem, 12vw, 9rem);
+    /* The header above it is about 4.5rem tall. */
+    min-height: calc(100svh - 4.5rem);
+    padding-top: clamp(1rem, 5vh, 3rem);
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+  .hero:active {
+    cursor: grabbing;
   }
   h1 {
-    font-size: clamp(3.4rem, 11vw, 8rem);
-    margin-bottom: 2rem;
+    width: fit-content;
+    font-size: clamp(3.1rem, 8.6vw, 7.25rem);
+    margin-bottom: 1.5rem;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    width: fit-content;
+  }
+  .actions .button:not(.primary) {
+    background: var(--bg);
+  }
+  .index ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    margin-block: 0;
+    list-style: none;
+  }
+  .index li {
+    border-top: 2px solid var(--border);
+  }
+  .index li:last-child {
+    border-bottom: 2px solid var(--border);
+  }
+  .index a {
+    display: block;
+    padding: clamp(1.1rem, 3.5vh, 2rem) 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5.6vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 40rem) {
+    .hero {
+      min-height: calc(100svh - 7rem);
+    }
   }
 </style>

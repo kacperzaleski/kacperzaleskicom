@@ -38,6 +38,8 @@ src/
   pages/og/[slug].png.ts       Social preview images, built at build time
   lib/cv.ts, lib/cv-pdf.ts     CV loader/validation and PDF renderer
   lib/og.ts                    OG image list + renderer
+  scripts/walker.ts            The stick person on the record (canvas)
+  scripts/walker-scenery.ts    What is on the record: edit SCENES to change the story
   styles/global.css            Colours, fonts, base styles (tokens at the top)
   consts.ts                    Site title, nav, contact email
 projects.config.yml            Which GitHub repos appear on /projects
