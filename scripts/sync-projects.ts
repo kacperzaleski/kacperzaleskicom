@@ -39,6 +39,11 @@ const IMG_REL = "../assets/projects";
 const STATUSES = ["live", "demo", "wip", "archived"] as const;
 type Status = (typeof STATUSES)[number];
 
+interface Credit {
+  name: string;
+  url: string;
+}
+
 interface Project {
   slug: string;
   repo?: string | undefined;
@@ -54,6 +59,8 @@ interface Project {
   screenshot?: string | undefined;
   screenshotFit: "cover" | "contain";
   screenshotAlt?: string | undefined;
+  /** Teammates, shown as "With <name>" on the card. */
+  credits?: Credit[] | undefined;
   language?: string | undefined;
   stars: number;
   pushedAt?: string | undefined;
@@ -160,6 +167,7 @@ function applyOverride(
     screenshotFit:
       fit === "contain" || fit === "cover" ? fit : prev.screenshotFit,
     screenshotAlt: str(d["screenshot_alt"]) ?? prev.screenshotAlt,
+    credits: credits(d["credits"]) ?? prev.credits,
     body: override.body ?? prev.body,
     de: germanTexts(d["de"]) ?? prev.de,
   };
@@ -181,6 +189,17 @@ function germanTexts(value: unknown): Project["de"] {
     if (text) out[to] = text;
   }
   return Object.keys(out).length ? out : undefined;
+}
+
+/** `credits:` in an override: a list of { name, url }. */
+function credits(value: unknown): Credit[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const out = (value as Record<string, unknown>[]).flatMap((c) => {
+    const name = str(c?.["name"]);
+    const url = str(c?.["url"]);
+    return name && url ? [{ name, url }] : [];
+  });
+  return out.length ? out : undefined;
 }
 
 /**
@@ -255,6 +274,7 @@ function fromOverride(slug: string): Project {
     screenshot: shot?.startsWith("./") ? localImage(slug, shot) : undefined,
     screenshotFit: data["screenshot_fit"] === "contain" ? "contain" : "cover",
     screenshotAlt: str(data["screenshot_alt"]),
+    credits: credits(data["credits"]),
     language: str(data["language"]),
     stars: 0,
     pushedAt: str(data["updated"]),
@@ -343,6 +363,7 @@ async function syncOne(
       screenshot,
       screenshotFit: fit === "contain" ? "contain" : "cover",
       screenshotAlt: str(v("screenshot_alt")),
+      credits: credits(v("credits")),
       language: facts.language ?? undefined,
       stars: facts.stargazers_count,
       pushedAt: facts.pushed_at,

@@ -30,6 +30,7 @@ const projects = defineCollection({
       screenshot: image().optional(),
       screenshotFit: z.enum(["cover", "contain"]),
       screenshotAlt: z.string().optional(),
+      credits: z.array(z.object({ name: z.string(), url: z.url() })).optional(),
       language: z.string().optional(),
       stars: z.number(),
       pushedAt: z.string().optional(),

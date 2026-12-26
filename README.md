@@ -102,7 +102,7 @@ malformed or a field is missing.
    `portfolio.yml` (front matter), and its body becomes the longer
    description on featured cards. Extra local-only fields:
    `screenshot_fit: contain` (letterbox instead of crop), `screenshot_alt`,
-   `demo_label` (button text) and `screenshot: ./file.png` for an image
+   `demo_label` (button text), `credits` (teammates, `name` + `url`) and `screenshot: ./file.png` for an image
    committed in `src/assets/projects/`.
 
 No public repo? Use only `- slug: my-project` in `projects.config.yml` and put

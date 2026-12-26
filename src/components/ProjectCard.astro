@@ -89,6 +89,17 @@ const updated = p.pushedAt
         ))}
       </div>
     )}
+    {p.credits && (
+      <p class="credits">
+        {t("projects.with")}{" "}
+        {p.credits.map((c, i) => (
+          <>
+            {i > 0 && ", "}
+            <a href={c.url}>{c.name}</a>
+          </>
+        ))}
+      </p>
+    )}
     {p.tags.length > 0 && (
       <ul class="tags" aria-label={t("projects.tags")}>
         {p.tags.map((t) => (
@@ -196,6 +207,10 @@ const updated = p.pushedAt
   }
   .title-link:hover {
     color: var(--accent);
+  }
+  .credits {
+    margin: 0;
+    font-size: 0.97rem;
   }
   .tagline {
     margin: 0;

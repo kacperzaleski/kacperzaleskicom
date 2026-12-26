@@ -4,6 +4,9 @@ tagline: The JKU AI curriculum as a pixel-art game map that finds your knowledge
 status: wip
 featured: false
 tags: [LLM, education, knowledge graph, FastAPI, React, MCP]
+credits:
+  - name: Paul Poschenreither
+    url: https://github.com/PaulPos
 screenshot: ./einsteinml.png # local file in src/assets/projects/
 screenshot_alt: Pixel-art world map from EinsteinML with three regions, The Deep Forest, Council City and Guild Hall, joined by a path
 # German texts (TODO(kacper): review). Missing fields fall back to English.
