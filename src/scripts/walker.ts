@@ -43,6 +43,10 @@ const NEEDLE = -40;
 /** Ground covered by one full step cycle, in scenery units. */
 const STRIDE = 67;
 const DEG_PER_SECOND = 9.5;
+/** Degrees the record turns while the camera flash fades. */
+const FLASH = 3.2;
+/** How far ahead (degrees) a sight is when the flash fires. */
+const FLASH_AHEAD = 8;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -144,6 +148,7 @@ export function startWalker(
     step: number,
     time: number,
     hat?: Hat,
+    flash = 0,
   ) {
     const ink = colours.text;
     const hot = colours.accent;
@@ -294,20 +299,21 @@ export function startWalker(
         );
       else dot(hx, hy - 12, 3, ink);
     } else {
-      // headphones
+      // Headphones: the band runs over the head into a cup on each ear.
       x.strokeStyle = hot;
       x.lineWidth = 2.8;
       x.beginPath();
-      x.arc(hx, hy, 10.6, -0.98 * Math.PI, -0.06 * Math.PI);
+      x.arc(hx, hy, 9.8, Math.PI, 0);
       x.stroke();
-      line(
-        [
-          [hx - 3.5, hy - 2],
-          [hx - 3.5, hy + 3],
-        ],
-        hot,
-        5,
-      );
+      for (const side of [-9.6, 9.6])
+        line(
+          [
+            [hx + side, hy - 1],
+            [hx + side, hy + 3],
+          ],
+          hot,
+          5,
+        );
     }
 
     const [ax, ay] = hand[1];
@@ -345,6 +351,23 @@ export function startWalker(
       x.fillStyle = hot;
       x.fillRect(ax - 3, ay - 7, 9, 9);
       dot(ax + 7, ay - 2.5, 2.6, ink);
+      if (flash > 0) {
+        x.globalAlpha = 0.85 * flash;
+        const [lx, ly] = [ax + 10, ay - 7];
+        dot(lx, ly, 2.2, ink);
+        for (let i = 0; i < 8; i++) {
+          const [c, d] = [Math.cos((i * TAU) / 8), Math.sin((i * TAU) / 8)];
+          const far = i % 2 ? 6 : 9;
+          line(
+            [
+              [lx + 4 * c, ly + 4 * d],
+              [lx + far * c, ly + far * d],
+            ],
+            ink,
+            1.3,
+          );
+        }
+      }
     }
     x.globalAlpha = 1;
   }
@@ -398,6 +421,7 @@ export function startWalker(
 
     let doing: Doing = null;
     let amount = 0;
+    let flash = 0;
     for (const scene of SCENES) {
       const f = wrap(spin - scene.at);
       // Drawn as it passes the needle, undrawn once it's well behind.
@@ -408,6 +432,10 @@ export function startWalker(
       if (scene.action && scene.reach && Math.abs(f) < scene.reach) {
         doing = scene.action;
         amount = clamp((scene.reach - Math.abs(f)) / 4);
+        // One short camera flash per sight, while it is still ahead.
+        const since = f + FLASH_AHEAD;
+        if (doing === "photo" && playing && since > 0)
+          flash = clamp(1 - since / FLASH);
       }
     }
 
@@ -468,7 +496,7 @@ export function startWalker(
     }
     onRim(0, () => {
       x.scale(-1.3, 1.3);
-      drawPerson(doing, amount, step, time);
+      drawPerson(doing, amount, step, time, undefined, flash);
     });
 
     // Tone arm. Lifts away while the record turns so it never crosses text.
