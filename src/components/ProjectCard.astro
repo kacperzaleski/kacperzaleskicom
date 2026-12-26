@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
-import KzLogo from "~/assets/brand/kz-logo.svg";
+import Logo from "~/assets/brand/logo.svg";
 import { useTranslations, type Lang } from "~/i18n";
 
 // Drawings for projects without a screenshot: project-art/<slug>.astro.
@@ -61,7 +61,7 @@ const updated = p.pushedAt
       <Art />
     ) : (
       <div class="placeholder">
-        <KzLogo width={96} height={96} aria-hidden="true" />
+        <Logo width={96} height={96} aria-hidden="true" />
       </div>
     )}
   </div>

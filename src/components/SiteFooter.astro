@@ -1,5 +1,5 @@
 ---
-import KzLogo from "~/assets/brand/kz-logo.svg";
+import Logo from "~/assets/brand/logo.svg";
 import { LEGAL_NAV, SITE } from "~/consts";
 import { useTranslations, type Lang } from "~/i18n";
 
@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
   <div class="band">
     <div class="container row">
       <p class="sign">
-        <KzLogo class="logo" width={32} height={32} aria-hidden="true" />
+        <Logo class="logo" width={32} height={32} aria-hidden="true" />
         <span>
           © {year} {SITE.title} · {t("footer.city")}
         </span>

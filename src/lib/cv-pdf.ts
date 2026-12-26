@@ -4,7 +4,7 @@ import PDFDocument from "pdfkit";
 import { type CV, formatSpan } from "~/lib/cv";
 import { type Lang, useTranslations } from "~/i18n";
 // Inlined by Vite as a data URL (pdfkit accepts those), so no path issues after bundling.
-import LOGO from "~/assets/brand/kz-logo-256.png?inline";
+import LOGO from "~/assets/brand/logo-256.png?inline";
 
 /**
  * Renders the CV to an A4 PDF from the same data as /cv.

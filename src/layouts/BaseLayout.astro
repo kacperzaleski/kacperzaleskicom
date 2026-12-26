@@ -74,6 +74,15 @@ const alternates = isSingleLanguage(basePath(path))
       } catch {
         // Storage blocked: fall back to the system setting.
       }
+      // First page of a visit: play the logo intro (SiteHeader, walker).
+      try {
+        if (!sessionStorage.getItem("intro")) {
+          sessionStorage.setItem("intro", "1");
+          document.documentElement.dataset.intro = "";
+        }
+      } catch {
+        // Storage blocked: no intro.
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
