@@ -98,15 +98,9 @@ main {
 }
 
 /* Room for the walker (see Walker.astro). */
-.walker-hero main > :not([data-walker-stage]),
-.walker-hero .site-footer {
+.has-walker main > :not([data-walker-stage]),
+.has-walker .site-footer {
   margin-right: var(--dock);
-}
-
-@media screen and (min-width: 48rem) {
-  .walker-dock > :is(.site-header, main, .site-footer) {
-    margin-right: var(--dock);
-  }
 }
 
 .container {

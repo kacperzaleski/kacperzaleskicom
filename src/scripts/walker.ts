@@ -2,8 +2,7 @@
  * A stick person walking on a spinning record while the needle draws the world
  * ahead. Plain canvas, no library.
  *
- * "hero": big on the landing page; scrolling turns it 90 degrees into the dock.
- * "dock": always the right-hand strip.
+ * Starts big; scrolling turns it 90 degrees into the dock, a strip on the right.
  *
  * Runs until paused. With prefers-reduced-motion it starts paused, scrolling
  * doesn't spin the record, and the turn happens in one step.
@@ -56,7 +55,6 @@ export function startWalker(
   const context = canvas.getContext("2d");
   if (!context) return;
   const x = context;
-  const hero = canvas.dataset.mode === "hero";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const measure = document.createElementNS(
@@ -99,7 +97,7 @@ export function startWalker(
   let spin = 8;
   let playing = !reduced;
   let radius = UNIT;
-  let turned = hero ? 0 : 1;
+  let turned = 0;
   let lastTime = 0;
   let lastScroll = scrollY;
   let frame = 0;
@@ -152,7 +150,7 @@ export function startWalker(
     }
 
     const scrolled = clamp(scrollY / (h * 0.85));
-    turned = !hero ? 1 : reduced ? Number(scrolled > 0.5) : ease(scrolled);
+    turned = reduced ? Number(scrolled > 0.5) : ease(scrolled);
     const s = turned;
     const wide = w > 760;
     // Keep in sync with --dock in global.css.
@@ -290,8 +288,8 @@ export function startWalker(
     lastTime = now;
     if (playing) spin += (elapsed / 1000) * DEG_PER_SECOND;
     draw(now / 1000);
-    // Hidden (small screens on subpages) or background tab: stop the loop.
-    if (playing && !document.hidden && canvas.clientWidth) request();
+    // Background tab: stop the loop.
+    if (playing && !document.hidden) request();
   };
   const request = () => {
     if (!frame) frame = requestAnimationFrame(tick);

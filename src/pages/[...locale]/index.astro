@@ -1,20 +1,38 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import { NAV } from "~/consts";
+import ProjectMedia from "~/components/ProjectMedia.astro";
 import {
   localeStaticPaths,
   localize,
   useTranslations,
   type Lang,
 } from "~/i18n";
+import { formatDate, getPosts } from "~/lib/blog";
+import { cvFor, formatSpan } from "~/lib/cv";
+import { getProjects } from "~/lib/projects";
 import { personSchema, websiteSchema } from "~/lib/seo";
 
 export const getStaticPaths = localeStaticPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
+
+// A taste of each subpage.
+const projects = (await getProjects()).slice(0, 3);
+const posts = (await getPosts()).slice(0, 3);
+const cv = cvFor(lang);
+const rows = [
+  ...cv.experience.slice(0, 3).map((e) => ({ ...e, where: e.org })),
+  ...cv.education
+    .slice(0, 1)
+    .map((e) => ({ ...e, title: e.degree, where: e.institution })),
+].map(({ title, where, start, end }) => ({
+  title,
+  where,
+  when: formatSpan(start, end, lang),
+}));
 ---
 
-<BaseLayout walker="hero" jsonLd={[websiteSchema(lang), personSchema(lang)]}>
+<BaseLayout walker jsonLd={[websiteSchema(lang), personSchema(lang)]}>
   <section class="hero" data-walker-stage>
     <div class="container">
       <h1>
@@ -32,15 +50,77 @@ const t = useTranslations(lang);
     </div>
   </section>
 
-  <nav class="index" aria-label={t("home.index")}>
-    <ul class="container">
-      {NAV.filter(({ href }) => href !== "/").map(({ href, key }) => (
-        <li>
-          <a href={localize(href, lang)}>{t(key)}</a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <section class="preview" aria-labelledby="projects">
+    <div class="container">
+      <h2 id="projects">{t("home.projects")}</h2>
+      <ul class="projects">
+        {projects.map((p) => {
+          const text = lang === "de" ? { ...p, ...p.de } : p;
+          return (
+            <li>
+              <ProjectMedia project={p} lang={lang} />
+              <h3>
+                <a href={`${localize("/projects", lang)}#${p.slug}`}>
+                  {text.title ?? p.title}
+                </a>
+              </h3>
+              <p>{text.tagline ?? p.tagline}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <a class="button" href={localize("/projects", lang)}>
+        {t("home.allProjects")}
+      </a>
+    </div>
+  </section>
+
+  <section class="preview" aria-labelledby="cv">
+    <div class="container">
+      <h2 id="cv">{t("home.cv")}</h2>
+      <div class="sheet">
+        <ul>
+          {rows.map((r) => (
+            <li>
+              <span class="when">{r.when}</span>
+              <span>
+                <strong>{r.title}</strong>
+                <br />
+                {r.where}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="actions">
+        <a class="button" href={localize("/cv", lang)}>
+          {t("home.fullCv")}
+        </a>
+        <a class="button" href={localize("/cv.pdf", lang)} download>
+          {t("cv.download")}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="preview" aria-labelledby="blog">
+      <div class="container">
+        <h2 id="blog">{t("home.blog")}</h2>
+        <ul class="posts">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              <span>{formatDate(post.data.date, lang)}</span>
+            </li>
+          ))}
+        </ul>
+        <a class="button" href={localize("/blog", lang)}>
+          {t("home.allPosts")}
+        </a>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
@@ -69,29 +149,84 @@ const t = useTranslations(lang);
   .actions .button:not(.primary) {
     background: var(--bg);
   }
-  .index ul {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    margin-block: 0;
+  .preview {
+    padding-block: clamp(3rem, 8vh, 5.5rem);
+  }
+  .preview h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+  }
+  .preview ul {
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
-  .index li {
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .projects li {
+    position: relative;
+  }
+  .projects h3 {
+    margin: 0.9rem 0 0.3rem;
+    font-size: 1.3rem;
+  }
+  .projects h3 a {
+    text-decoration: none;
+  }
+  /* The whole preview is clickable. */
+  .projects h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .projects p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .preview .container > .button,
+  .preview .actions {
+    margin: 2rem 0 0;
+  }
+  .sheet {
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--paper);
+    color: var(--paper-text);
+  }
+  .sheet li {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr;
+    gap: 0.1rem 1.5rem;
+    padding-block: 0.85rem;
+  }
+  .sheet li + li {
+    border-top: 1px solid #c9d2c4;
+  }
+  .when {
+    font-variant-numeric: tabular-nums;
+  }
+  .posts li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.85rem;
     border-top: 2px solid var(--border);
   }
-  .index li:last-child {
-    border-bottom: 2px solid var(--border);
-  }
-  .index a {
-    display: block;
-    padding: clamp(1.1rem, 3.5vh, 2rem) 0;
+  .posts a {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5.6vw, 4.25rem);
+    font-size: 1.3rem;
     font-weight: 700;
-    line-height: 1.1;
-    text-decoration: none;
-    overflow-wrap: anywhere;
+  }
+  .posts span {
+    color: var(--muted);
+  }
+  @media (max-width: 52rem) {
+    .sheet li {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 40rem) {
     .hero {

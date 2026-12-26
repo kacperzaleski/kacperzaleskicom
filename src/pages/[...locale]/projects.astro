@@ -1,31 +1,19 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import ProjectCard from "~/components/ProjectCard.astro";
+import { getProjects } from "~/lib/projects";
 import { localeStaticPaths, useTranslations, type Lang } from "~/i18n";
 
 export const getStaticPaths = localeStaticPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
 
-// Featured first, then most recently pushed. (The content store doesn't keep
-// the JSON's order, so sort here.)
-const projects = (await getCollection("projects"))
-  .map((e) => e.data)
-  .sort(
-    (a, b) =>
-      Number(b.featured) - Number(a.featured) ||
-      (b.pushedAt ?? "").localeCompare(a.pushedAt ?? ""),
-  );
+const projects = await getProjects();
 const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
 ---
 
-<BaseLayout
-  walker="dock"
-  title={t("projects.title")}
-  description={t("projects.description")}
->
+<BaseLayout title={t("projects.title")} description={t("projects.description")}>
   <section class="container intro">
     <h1>{t("projects.heading")}</h1>
     <p class="lede">{t("projects.lede")}</p>
