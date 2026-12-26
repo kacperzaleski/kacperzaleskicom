@@ -126,4 +126,4 @@ export const FRIENDS = [
   { at: 84, place: -12, hat: "bun" },
 ] as const;
 export const CAMP = 150;
-export type Hat = (typeof FRIENDS)[number]["hat"];
+export type Friend = (typeof FRIENDS)[number];
