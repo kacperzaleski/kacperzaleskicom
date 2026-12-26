@@ -1,5 +1,12 @@
 ---
 import { NAV, SITE } from "~/consts";
+import {
+  HOP_DELAY,
+  HOP_SECONDS,
+  LOGO_BODY,
+  LOGO_DOT,
+  hopKeyframes,
+} from "~/lib/logo";
 import { publicPath } from "~/lib/path";
 import { basePath, localize, useTranslations, type Lang } from "~/i18n";
 import ThemeToggle from "~/components/ThemeToggle.astro";
@@ -15,7 +22,11 @@ const t = useTranslations(lang);
 const path = basePath(publicPath(Astro.url.pathname));
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+
+const hop = `.brand{--hop:${HOP_SECONDS}s;--hop-delay:${HOP_DELAY}s}${hopKeyframes("logo-intro")}${hopKeyframes("logo-again")}`;
 ---
+
+<style is:inline set:html={hop}></style>
 
 <header class="site-header">
   <div class="container bar">
@@ -24,16 +35,15 @@ const isActive = (href: string) =>
       href={localize("/", lang)}
       aria-label={`${SITE.title}, home`}
     >
-      {/* The KZ mark: points joined by one line. */}
-      <svg viewBox="30 74 452 364" aria-hidden="true" focusable="false">
-        <path
-          class="line"
-          d="M92 376V136M256 136L92 256L256 376L420 136H256M256 376H420"
-        ></path>
-        <path
-          class="points"
-          d="M92 136h0M92 256h0M92 376h0M256 136h0M256 376h0M420 136h0M420 376h0M338 256h0"
-        ></path>
+      {/* The dot hops in on the first page of a visit, and again on hover. */}
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path class="body" d={LOGO_BODY}></path>
+        <circle
+          class="dot"
+          cx={LOGO_DOT.x}
+          cy={LOGO_DOT.y}
+          r={LOGO_DOT.r}
+        ></circle>
       </svg>
       <span>{SITE.title}</span>
     </a>
@@ -114,18 +124,28 @@ const isActive = (href: string) =>
     text-decoration: none;
   }
   .brand svg {
-    width: 2rem;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: 2.1rem;
+    overflow: visible;
   }
-  .line {
-    stroke: var(--text);
-    stroke-width: 34;
+  .body {
+    fill: var(--text);
   }
-  .points {
-    stroke: var(--accent);
-    stroke-width: 68;
+  .dot {
+    fill: var(--accent);
+  }
+  :global([data-intro]) .dot {
+    animation: logo-intro var(--hop) linear var(--hop-delay) backwards;
+  }
+  @media (hover: hover) {
+    .brand:hover .dot {
+      animation: logo-again var(--hop) linear;
+    }
+    /* The intro stays in the list so leaving the logo doesn't replay it. */
+    :global([data-intro]) .brand:hover .dot {
+      animation:
+        logo-intro var(--hop) linear var(--hop-delay) backwards,
+        logo-again var(--hop) linear;
+    }
   }
   ul {
     display: flex;

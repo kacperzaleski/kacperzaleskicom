@@ -9,6 +9,14 @@
  * doesn't spin the record, and the turn happens in one step.
  */
 import {
+  HOP_DELAY,
+  HOP_SECONDS,
+  LOGO_BODY,
+  LOGO_DOT,
+  LOGO_GREEN,
+  dotOffset,
+} from "~/lib/logo";
+import {
   CAMP,
   DRAWINGS,
   FRIENDS,
@@ -41,21 +49,6 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 /** Degrees wrapped to -180..180. */
 const wrap = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
-
-const LOGO: Pt[] = (
-  [
-    [46, 188],
-    [46, 68],
-    [46, 128],
-    [128, 68],
-    [210, 68],
-    [169, 128],
-    [128, 188],
-    [46, 128],
-    [128, 188],
-    [210, 188],
-  ] as Pt[]
-).map(([x, y]) => [(x - 128) / 105, (y - 128) / 105]);
 
 export function startWalker(
   canvas: HTMLCanvasElement,
@@ -93,13 +86,14 @@ export function startWalker(
     border: "",
     accent: "",
   };
-  let dark = "";
   const readColours = () => {
     const css = getComputedStyle(document.documentElement);
     for (const k of Object.keys(colours) as Colour[])
       colours[k] = css.getPropertyValue(`--${k}`).trim();
-    dark = css.getPropertyValue("--accent-contrast").trim();
   };
+
+  const logoBody = new Path2D(LOGO_BODY);
+  const intro = "intro" in document.documentElement.dataset;
 
   let spin = 8;
   let playing = !reduced;
@@ -434,11 +428,21 @@ export function startWalker(
       x.arc(0, 0, R * (0.94 - i * 0.034), i * 0.9, i * 0.9 + TAU * 0.93);
       x.stroke();
     }
-    dot(0, 0, R * 0.32, colours.accent);
-    const u = R * 0.18;
-    const logo = LOGO.map(([px, py]): Pt => [px * u, py * u]);
-    line(logo, dark, u * 0.13);
-    for (const [px, py] of logo) dot(px, py, u * 0.11, colours.text);
+    dot(0, 0, R * 0.32, LOGO_GREEN);
+    x.strokeStyle = colours.text;
+    x.lineWidth = Math.max(1.5, 1.8 * k);
+    x.beginPath();
+    x.arc(0, 0, R * 0.32, 0, TAU);
+    x.stroke();
+    x.scale(R * 0.004, R * 0.004);
+    x.translate(-50, -50);
+    x.fillStyle = colours.text;
+    x.fill(logoBody);
+    const hop = intro && playing ? (time - HOP_DELAY) / HOP_SECONDS : 1;
+    if (hop > 0) {
+      const [dx, dy] = dotOffset(hop);
+      dot(LOGO_DOT.x + dx, LOGO_DOT.y + dy, LOGO_DOT.r, colours.accent);
+    }
     x.restore();
 
     // People

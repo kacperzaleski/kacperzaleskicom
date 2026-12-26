@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
+import { LOGO_BODY, LOGO_DOT } from "~/lib/logo";
 
 /**
  * Open Graph images (1200x630 PNG), rendered at build time.
@@ -142,15 +143,12 @@ function recordDataUrl(): string {
     (_, i) =>
       `<circle cx="${cx}" cy="${cy}" r="${R * (0.94 - i * 0.034)}" stroke="${C.groove}" stroke-width="1.5"/>`,
   ).join("");
-  const kz = "M92 376V136M256 136L92 256L256 376L420 136H256M256 376H420";
-  const points =
-    "M92 136h.1M92 256h.1M92 376h.1M256 136h.1M256 376h.1M420 136h.1M420 376h.1M338 256h.1";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M930 262L1010 120L1046 158L1076 118L1160 340" fill="${C.groove}" stroke="${C.text}" stroke-width="4"/>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.record}" stroke="${C.text}" stroke-width="4"/>${grooves}
-<circle cx="${cx}" cy="${cy}" r="128" fill="${C.accent}"/>
-<g transform="translate(${cx - 72} ${cy - 122}) scale(.28)"><path d="${kz}" stroke="${C.dark}" stroke-width="36"/><path d="${points}" stroke="${C.text}" stroke-width="66"/></g>
+<circle cx="${cx}" cy="${cy}" r="128" fill="${C.bg}" stroke="${C.text}" stroke-width="4"/>
+<g transform="translate(${cx - 45} ${cy - 111}) scale(.9)"><path d="${LOGO_BODY}" fill="${C.text}"/><circle cx="${LOGO_DOT.x}" cy="${LOGO_DOT.y}" r="${LOGO_DOT.r}" fill="${C.accent}"/></g>
 <g stroke="${C.text}" stroke-width="6.5"><path d="M892 184L870 210L852 236H843M892 184L908 210L926 232H917M892 184L888 138M888 144L868 160L852 152M888 144L906 162L900 182"/><circle cx="885" cy="116" r="15" fill="${C.bg}"/></g>
 <path d="M865 116A20 20 0 0 1 905 113" stroke="${C.accent}" stroke-width="5.5"/><path d="M893 113v9" stroke="${C.accent}" stroke-width="10"/><circle cx="877" cy="115" r="2.6" fill="${C.text}"/>
 </g></svg>`;
