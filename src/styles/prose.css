@@ -55,13 +55,10 @@
 }
 
 .prose-content hr {
-  border: 0;
-  height: 12px;
-  margin: 3em auto;
   width: 6rem;
-  background: var(--accent);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 12'%3E%3Cpath d='M2 6 C 10 0, 18 0, 26 6 S 42 12, 50 6 S 66 0, 74 6 S 88 12, 94 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  margin: 3em auto;
+  border: 0;
+  border-top: 2px solid var(--accent);
 }
 
 .prose-content img {
@@ -105,20 +102,4 @@
 
 .prose-content th {
   font-weight: 650;
-}
-
-/* Shiki code highlighting: light theme inline, dark theme via CSS variables,
-   following the site's light/dark switch. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .astro-code,
-  :root:not([data-theme="light"]) .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-  }
-}
-
-:root[data-theme="dark"] .astro-code,
-:root[data-theme="dark"] .astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
 }

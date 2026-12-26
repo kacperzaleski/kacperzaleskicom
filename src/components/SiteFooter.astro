@@ -1,5 +1,4 @@
 ---
-import WaveEdge from "~/components/WaveEdge.astro";
 import KzLogo from "~/assets/brand/kz-logo.svg";
 import { LEGAL_NAV, SITE } from "~/consts";
 import { useTranslations, type Lang } from "~/i18n";
@@ -13,7 +12,6 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <WaveEdge />
   <div class="band">
     <div class="container row">
       <p class="sign">
@@ -43,7 +41,7 @@ const year = new Date().getFullYear();
   }
   .sign :global(.logo) {
     flex: none;
-    border-radius: 7px;
+    border-radius: var(--radius);
   }
   .site-footer {
     margin-top: 3rem;

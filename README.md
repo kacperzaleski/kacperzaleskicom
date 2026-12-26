@@ -38,7 +38,6 @@ src/
   pages/og/[slug].png.ts       Social preview images, built at build time
   lib/cv.ts, lib/cv-pdf.ts     CV loader/validation and PDF renderer
   lib/og.ts                    OG image list + renderer
-  components/Waves.astro       The wave pattern
   styles/global.css            Colours, fonts, base styles (tokens at the top)
   consts.ts                    Site title, nav, contact email
 projects.config.yml            Which GitHub repos appear on /projects

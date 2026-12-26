@@ -8,9 +8,8 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file", inlineStylesheets: "always" },
   markdown: {
-    shikiConfig: {
-      themes: { light: "github-light", dark: "github-dark" },
-    },
+    // Both site themes are dark green, so one dark code theme fits both.
+    shikiConfig: { theme: "github-dark" },
   },
   integrations: [
     sitemap({
