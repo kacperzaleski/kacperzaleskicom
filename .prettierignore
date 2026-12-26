@@ -3,3 +3,6 @@ dist/
 pnpm-lock.yaml
 CLAUDE.md
 src/generated/
+
+# Must stay byte for byte as Google made it
+public/google*.html
