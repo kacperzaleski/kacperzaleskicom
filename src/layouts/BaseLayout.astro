@@ -4,6 +4,7 @@ import SiteHeader from "~/components/SiteHeader.astro";
 import SiteFooter from "~/components/SiteFooter.astro";
 import Walker from "~/components/Walker.astro";
 import { SITE } from "~/consts";
+import { getPosts } from "~/lib/blog";
 import { ogImageFor } from "~/lib/og";
 import { publicPath } from "~/lib/path";
 import { jsonLdScript } from "~/lib/seo";
@@ -52,6 +53,7 @@ const {
 const pageTitle = title ? `${title} · ${SITE.title}` : t("site.title");
 const canonical = new URL(path, Astro.site);
 const ogImage = new URL(ogImagePath ?? ogImageFor(path, lang), Astro.site);
+const hasPosts = (await getPosts()).length > 0;
 // hreflang alternates for pages that exist in both languages.
 const alternates = isSingleLanguage(basePath(path))
   ? []
@@ -119,12 +121,14 @@ const alternates = isSingleLanguage(basePath(path))
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={pageTitle} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title="Kacper Zaleski – Blog"
-      href="/blog/rss.xml"
-    />
+    {hasPosts && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="Kacper Zaleski – Blog"
+        href="/blog/rss.xml"
+      />
+    )}
     {noindex && <meta name="robots" content="noindex" />}
     {jsonLd && jsonLd.length > 0 && (
       <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />

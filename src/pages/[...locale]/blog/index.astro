@@ -3,7 +3,9 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import { getPosts, readingTime, formatDate } from "~/lib/blog";
 import { localeStaticPaths, useTranslations, type Lang } from "~/i18n";
 
-export const getStaticPaths = localeStaticPaths;
+// The page only exists once there is a post.
+export const getStaticPaths = async () =>
+  (await getPosts()).length > 0 ? localeStaticPaths() : [];
 const { lang } = Astro.props as { lang: Lang };
 const t = useTranslations(lang);
 const posts = await getPosts();

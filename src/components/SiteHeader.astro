@@ -1,5 +1,6 @@
 ---
 import { NAV, SITE } from "~/consts";
+import { getPosts } from "~/lib/blog";
 import {
   HOP_DELAY,
   HOP_SECONDS,
@@ -24,6 +25,10 @@ const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 
 const hop = `.brand{--hop:${HOP_SECONDS}s;--hop-delay:${HOP_DELAY}s}${hopKeyframes("logo-intro")}${hopKeyframes("logo-again")}`;
+
+// No blog link until there is a post.
+const hasPosts = (await getPosts()).length > 0;
+const nav = NAV.filter((item) => item.href !== "/blog" || hasPosts);
 ---
 
 <style is:inline set:html={hop}></style>
@@ -49,7 +54,7 @@ const hop = `.brand{--hop:${HOP_SECONDS}s;--hop-delay:${HOP_DELAY}s}${hopKeyfram
     </a>
     <nav aria-label={t("nav.main")}>
       <ul>
-        {NAV.map(({ href, key }) => (
+        {nav.map(({ href, key }) => (
           <li>
             <a
               href={localize(href, lang)}
