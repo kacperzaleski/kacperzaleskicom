@@ -307,6 +307,9 @@ volunteering:
         en: "AI studies, JKU Linz, Vienna campus",
         de: "AI-Studium, JKU Linz, Campus Wien",
       }
+    url:
+      en: https://oeh.jku.at/en/study/technik-und-naturwissenschaften/artificial-intelligence
+      de: https://oeh.jku.at/studium/technik-und-naturwissenschaften/artificial-intelligence
     text:
       en: >-
         Main contact for AI students on the JKU Vienna campus: student advice
@@ -321,6 +324,7 @@ volunteering:
         en: "Austrian Scout Association, Vienna",
         de: "Pfadfinder und Pfadfinderinnen Österreichs, Wien",
       }
+    url: https://pfadfindergruppe1.at
     text:
       en: >-
         Youth mentoring; patrol leader for the Austrian contingent at the World
@@ -335,6 +339,7 @@ volunteering:
     org:
       en: SCOREG, national scout membership platform, Austria
       de: SCOREG, österreichweite Mitgliederplattform der Pfadfinder
+    url: https://scoreg.at
     text:
       en: >-
         Implement features and bug fixes in Java and TypeScript, working through

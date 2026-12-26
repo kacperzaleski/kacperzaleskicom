@@ -53,6 +53,10 @@ const schema = z.object({
       end: date.optional(),
       title: text,
       org: text.optional(),
+      /** Website of the organisation, or one per language. */
+      url: z
+        .union([z.url(), z.object({ en: z.url(), de: z.url() }).strict()])
+        .optional(),
       text,
     }),
   ),
