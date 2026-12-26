@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
+import { HAIR, HAIR_PATH, MOUSTACHE } from "~/scripts/walker-figure";
 import { LOGO_BODY, LOGO_DOT } from "~/lib/logo";
 
 /**
@@ -133,6 +134,24 @@ const C = {
   dark: "#12261d",
 };
 
+/** Kacper in the hoodie, mid-step (same shapes as src/scripts/walker-figure.ts). */
+const WALKER = (x: number, ground: number) => {
+  const arm = (d: string, hand: string) =>
+    `<path d="${hand}" stroke="${C.text}" stroke-width="3.6"/><path d="${d}" stroke="${C.accent}" stroke-width="6.6"/>`;
+  return `<g transform="translate(${x} ${ground - 1}) scale(-1.6 1.6)" stroke-width="3.6">
+${arm("M2 -52L7 -42.8L12.5 -37.5", "M7 -42.8L15 -35.5")}
+<path d="M0 -30L6.5 -17L8 -3.5L12.4 -3.5M0 -30L-5 -16.4L-13 -5.6L-9.5 -2.8" stroke="${C.text}"/>
+<path d="M2.2 -50L3 -62" stroke="${C.text}"/>
+<path d="M.8 -34L2.2 -51.5" stroke="${C.accent}" stroke-width="13.6"/><path d="M-4.6 -29.2L6 -29.8" stroke="${C.accent}" stroke-width="4"/>
+<path d="M4.5 -58C-1 -60.5 -10.5 -59 -10 -53.5C-9.5 -48.5 -1 -48.5 4.5 -53Z" fill="${C.accent}" stroke="${C.dark}" stroke-opacity=".28" stroke-width="1.2"/>
+<g transform="translate(4 -71)"><circle r="10.5" fill="${C.text}"/><circle cx="10.7" cy=".8" r="2" fill="${C.text}"/><circle cx="6.4" cy="-1" r="1.3" fill="${C.dark}"/>
+<path d="${MOUSTACHE}" fill="${HAIR}"/><path d="${HAIR_PATH}" fill="${HAIR}"/>
+<path d="M-3 -1.5C-3 -8.5 -2.6 -13.6 0 -14.8" stroke="${C.accent}" stroke-width="2.6"/><path d="M-3 -1V2.2" stroke="${C.accent}" stroke-width="6"/></g>
+<path d="M2 -52L-2.5 -42.5L-1.5 -35.5" stroke="${C.dark}" stroke-opacity=".28" stroke-width="9"/>
+${arm("M2 -52L-2.5 -42.5L-1.5 -35.5", "M-2.5 -42.5L-1 -32.5")}
+</g>`;
+};
+
 /** The landing page in one still: the walker on the record. */
 function recordDataUrl(): string {
   const R = 400;
@@ -149,8 +168,7 @@ function recordDataUrl(): string {
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="${C.record}" stroke="${C.text}" stroke-width="4"/>${grooves}
 <circle cx="${cx}" cy="${cy}" r="128" fill="${C.bg}" stroke="${C.text}" stroke-width="4"/>
 <g transform="translate(${cx - 45} ${cy - 111}) scale(.9)"><path d="${LOGO_BODY}" fill="${C.text}"/><circle cx="${LOGO_DOT.x}" cy="${LOGO_DOT.y}" r="${LOGO_DOT.r}" fill="${C.accent}"/></g>
-<g stroke="${C.text}" stroke-width="6.5"><path d="M892 184L870 210L852 236H843M892 184L908 210L926 232H917M892 184L888 138M888 144L868 160L852 152M888 144L906 162L900 182"/><circle cx="885" cy="116" r="15" fill="${C.bg}"/></g>
-<path d="M865 116A20 20 0 0 1 905 113" stroke="${C.accent}" stroke-width="5.5"/><path d="M893 113v9" stroke="${C.accent}" stroke-width="10"/><circle cx="877" cy="115" r="2.6" fill="${C.text}"/>
+${WALKER(cx, cy - R)}
 </g></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }

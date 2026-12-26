@@ -114,9 +114,9 @@ export const SCENES: Scene[] = [
   { at: 106, drawing: "summit", action: "pack", reach: 42 },
   { at: 156, drawing: "camp" },
   { at: 206, drawing: "wheel", action: "photo", reach: 17 },
-  { at: 252, drawing: "dom", action: "photo", reach: 15 },
+  { at: 249, drawing: "stage", action: "dance", reach: 17 },
   { at: 290, drawing: "tram" },
-  { at: 328, drawing: "stage", action: "dance", reach: 17 },
+  { at: 329, drawing: "dom", action: "photo", reach: 15 },
 ];
 
 /** Friends wait at `at`, hike along at `place` degrees from the walker, and stop at CAMP. */
@@ -126,4 +126,4 @@ export const FRIENDS = [
   { at: 84, place: -12, hat: "bun" },
 ] as const;
 export const CAMP = 150;
-export type Hat = (typeof FRIENDS)[number]["hat"];
+export type Friend = (typeof FRIENDS)[number];

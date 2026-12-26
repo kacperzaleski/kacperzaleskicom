@@ -21,19 +21,12 @@ import {
   DRAWINGS,
   FRIENDS,
   SCENES,
-  type Action,
   type Colour,
-  type Hat,
   type Stroke,
 } from "./walker-scenery";
+import { createFigures, type Doing } from "./walker-figure";
 
 type Pt = [number, number];
-type Pose = Record<
-  "a" | "b" | "c" | "d" | "lean" | "e" | "f" | "g" | "h" | "hop",
-  number
->;
-type Doing = Action | "wave" | "stand" | null;
-
 const TAU = Math.PI * 2;
 const RAD = Math.PI / 180;
 /** Record radius in scenery units. */
@@ -43,6 +36,12 @@ const NEEDLE = -40;
 /** Ground covered by one full step cycle, in scenery units. */
 const STRIDE = 67;
 const DEG_PER_SECOND = 9.5;
+/** Size of the people compared to the scenery. */
+const PERSON = 1.2;
+/** Degrees the record turns while the camera flash fades. */
+const FLASH = 3.2;
+/** How far ahead (degrees) a sight is when the flash fires. */
+const FLASH_AHEAD = 8;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -95,6 +94,8 @@ export function startWalker(
   const logoBody = new Path2D(LOGO_BODY);
   const intro = "intro" in document.documentElement.dataset;
 
+  const { drawKacper, drawFriend } = createFigures(x);
+
   let spin = 8;
   let playing = !reduced;
   let radius = UNIT;
@@ -135,218 +136,6 @@ export function startWalker(
       x.stroke(s.path);
     });
     x.setLineDash([]);
-  }
-
-  /** One person facing +x, feet at the origin. `hat` marks a friend. */
-  function drawPerson(
-    doing: Doing,
-    amount: number,
-    step: number,
-    time: number,
-    hat?: Hat,
-  ) {
-    const ink = colours.text;
-    const hot = colours.accent;
-    const swing = Math.sin(step);
-    const knee = (p: number) => 0.15 + 0.8 * Math.max(0, Math.cos(p));
-    // a/c thighs, b/d knees, e/g upper arms, f/h elbows (radians)
-    const pose: Pose = {
-      a: 0.5 * swing,
-      b: knee(step),
-      c: -0.5 * swing,
-      d: knee(step + Math.PI),
-      lean: 0.07,
-      e: -0.5 * swing,
-      f: 0.35,
-      g: 0.5 * swing,
-      h: 0.35,
-      hop: 0,
-    };
-    const targets: Record<NonNullable<Doing>, Partial<Pose>> = {
-      ski: {
-        a: 0.75,
-        b: 1.15,
-        c: 0.65,
-        d: 1.1,
-        lean: 0.5,
-        e: 0.7,
-        f: 0.5,
-        g: 0.5,
-        h: 0.5,
-      },
-      photo: { e: 1.15, f: 1.3, g: 1.2, h: 1.25, lean: -0.05 },
-      dance: {
-        e: -2.2 + 0.4 * swing,
-        f: -0.5,
-        g: 2.1 + 0.4 * swing,
-        h: 0.6,
-        hop: 7 * Math.abs(swing),
-      },
-      pack: { lean: 0.2 },
-      wave: {
-        a: 0.12,
-        b: 0,
-        c: -0.12,
-        d: 0,
-        e: -2.1,
-        f: -0.5 + 0.45 * Math.sin(time * 7),
-      },
-      stand: {
-        a: 0.12,
-        b: 0,
-        c: -0.12,
-        d: 0,
-        e: -0.12,
-        f: 0.15,
-        g: 0.12,
-        h: 0.15,
-        lean: 0.03,
-      },
-    };
-    if (doing)
-      for (const [k, v] of Object.entries(targets[doing]) as [
-        keyof Pose,
-        number,
-      ][])
-        pose[k] = mix(pose[k], v, amount);
-
-    const leg = (thigh: number, bend: number): [Pt, Pt] => {
-      const k: Pt = [14 * Math.sin(thigh), 14 * Math.cos(thigh)];
-      const s = thigh - bend;
-      return [k, [k[0] + 14 * Math.sin(s), k[1] + 14 * Math.cos(s)]];
-    };
-    const front = leg(pose.a, pose.b);
-    const back = leg(pose.c, pose.d);
-    // The lower foot always touches the ground.
-    const hip = -Math.max(front[1][1], back[1][1]) - 1.5 - pose.hop;
-    const shoulder: Pt = [
-      23 * Math.sin(pose.lean),
-      hip - 23 * Math.cos(pose.lean),
-    ];
-    const head: Pt = [
-      shoulder[0] + 12 * Math.sin(pose.lean * 1.3),
-      shoulder[1] - 12 * Math.cos(pose.lean),
-    ];
-    const armpit: Pt = [shoulder[0], shoulder[1] + 3];
-    const arm = (upper: number, bend: number): [Pt, Pt] => {
-      const t = upper + pose.lean;
-      const e: Pt = [
-        armpit[0] + 11 * Math.sin(t),
-        armpit[1] + 11 * Math.cos(t),
-      ];
-      return [
-        e,
-        [e[0] + 11 * Math.sin(t + bend), e[1] + 11 * Math.cos(t + bend)],
-      ];
-    };
-    const backArm = arm(pose.e, pose.f);
-    const hand = arm(pose.g, pose.h);
-    const drawLeg = ([k, f]: [Pt, Pt]) =>
-      line(
-        [
-          [0, hip],
-          [k[0], k[1] + hip],
-          [f[0], f[1] + hip],
-          [f[0] + 4.5, f[1] + hip],
-        ],
-        ink,
-        3.4,
-      );
-
-    if (doing === "pack" || hat) {
-      x.save();
-      if (!hat) x.globalAlpha = amount;
-      x.fillStyle = hat ? colours.border : hot;
-      x.translate(shoulder[0] - 7, shoulder[1] + 11);
-      x.rotate(pose.lean);
-      x.beginPath();
-      x.roundRect(-7, -11, 13, 22, 4);
-      x.fill();
-      x.fillRect(-9, -15, 17, 5);
-      x.restore();
-    }
-    line([armpit, ...backArm], ink, 3);
-    drawLeg(back);
-    drawLeg(front);
-    line([[0, hip], shoulder, head], ink, 3.4);
-    line([armpit, ...hand], ink, 3);
-
-    const [hx, hy] = head;
-    dot(hx, hy, 8, colours.bg);
-    x.strokeStyle = ink;
-    x.lineWidth = 3;
-    x.stroke();
-    dot(hx + 4.5, hy - 0.5, 1.3, ink);
-    if (hat === "bun") dot(hx - 6, hy - 8, 4.5, hot);
-    else if (hat) {
-      x.fillStyle = hot;
-      x.beginPath();
-      x.arc(hx, hy - 2, 8.6, Math.PI, 0);
-      x.fill();
-      if (hat === "cap")
-        line(
-          [
-            [hx + 5, hy - 2.5],
-            [hx + 14, hy - 2],
-          ],
-          hot,
-          2.6,
-        );
-      else dot(hx, hy - 12, 3, ink);
-    } else {
-      // headphones
-      x.strokeStyle = hot;
-      x.lineWidth = 2.8;
-      x.beginPath();
-      x.arc(hx, hy, 10.6, -0.98 * Math.PI, -0.06 * Math.PI);
-      x.stroke();
-      line(
-        [
-          [hx - 3.5, hy - 2],
-          [hx - 3.5, hy + 3],
-        ],
-        hot,
-        5,
-      );
-    }
-
-    const [ax, ay] = hand[1];
-    x.globalAlpha = amount;
-    if (doing === "ski") {
-      const fx = front[1][0];
-      const [bx, by] = backArm[1];
-      line(
-        [
-          [fx - 26, 1],
-          [fx + 24, 1],
-          [fx + 30, -4],
-        ],
-        hot,
-        3,
-      );
-      line(
-        [
-          [ax, ay],
-          [ax - 20, ay + 22],
-        ],
-        ink,
-        1.8,
-      );
-      line(
-        [
-          [bx, by],
-          [bx - 22, by + 20],
-        ],
-        ink,
-        1.8,
-      );
-    }
-    if (doing === "photo") {
-      x.fillStyle = hot;
-      x.fillRect(ax - 3, ay - 7, 9, 9);
-      dot(ax + 7, ay - 2.5, 2.6, ink);
-    }
-    x.globalAlpha = 1;
   }
 
   function draw(time: number) {
@@ -398,6 +187,7 @@ export function startWalker(
 
     let doing: Doing = null;
     let amount = 0;
+    let flash = 0;
     for (const scene of SCENES) {
       const f = wrap(spin - scene.at);
       // Drawn as it passes the needle, undrawn once it's well behind.
@@ -408,6 +198,10 @@ export function startWalker(
       if (scene.action && scene.reach && Math.abs(f) < scene.reach) {
         doing = scene.action;
         amount = clamp((scene.reach - Math.abs(f)) / 4);
+        // One short camera flash per sight, while it is still ahead.
+        const since = f + FLASH_AHEAD;
+        if (doing === "photo" && playing && since > 0)
+          flash = clamp(1 - since / FLASH);
       }
     }
 
@@ -455,20 +249,19 @@ export function startWalker(
       const at = !joined ? f : walking ? friend.place : f - along;
       if (at < NEEDLE || at > 112) continue;
       onRim(at, () => {
-        const size = 1.3 * clamp((at - NEEDLE) / 7);
+        const size = PERSON * clamp((at - NEEDLE) / 7);
         x.scale(-size, size);
-        drawPerson(
-          walking ? "pack" : joined ? "stand" : "wave",
-          1,
-          step + friend.at,
-          time,
+        const doing = walking ? "pack" : joined ? "stand" : "wave";
+        drawFriend(
+          { doing, amount: 1, step: step + friend.at, time },
           friend.hat,
+          colours.border,
         );
       });
     }
     onRim(0, () => {
-      x.scale(-1.3, 1.3);
-      drawPerson(doing, amount, step, time);
+      x.scale(-PERSON, PERSON);
+      drawKacper({ doing, amount, step, time, flash }, spin);
     });
 
     // Tone arm. Lifts away while the record turns so it never crosses text.
