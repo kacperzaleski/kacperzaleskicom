@@ -121,6 +121,9 @@ still applied on top. The build never fails because of GitHub. Local builds:
 
 ## Write a blog post
 
+The blog (menu link, `/blog`, sitemap entry) stays hidden until the first post
+that is not a draft. It then appears by itself. `pnpm dev` always shows it.
+
 1. Create `src/content/blog/my-post.md` (URL: `/blog/my-post`), or a folder
    `src/content/blog/my-post/index.md` if you want images next to it.
 2. Start with this header:
