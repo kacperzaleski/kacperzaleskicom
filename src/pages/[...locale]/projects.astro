@@ -27,7 +27,6 @@ const more = projects.filter((p) => !p.featured);
   description={t("projects.description")}
 >
   <section class="container intro">
-    <p class="eyebrow">{t("projects.title")}</p>
     <h1>{t("projects.heading")}</h1>
     <p class="lede">{t("projects.lede")}</p>
   </section>
@@ -72,10 +71,10 @@ const more = projects.filter((p) => !p.featured);
   .grid {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   }
   .grid.featured {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   }
   .more {
     margin-top: 3.5rem;

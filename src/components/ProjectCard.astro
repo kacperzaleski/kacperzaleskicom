@@ -1,8 +1,15 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import KzLogo from "~/assets/brand/kz-logo.svg";
 import { useTranslations, type Lang } from "~/i18n";
+
+// Drawings for projects without a screenshot: project-art/<slug>.astro.
+const art = import.meta.glob<{ default: AstroComponentFactory }>(
+  "./project-art/*.astro",
+  { eager: true },
+);
 
 interface Props {
   project: CollectionEntry<"projects">["data"];
@@ -18,6 +25,7 @@ const t = useTranslations(lang);
 
 // German texts from the override's `de:` block, English otherwise.
 const de = lang === "de" ? p.de : undefined;
+const Art = art[`./project-art/${p.slug}.astro`]?.default;
 const title = de?.title ?? p.title;
 const tagline = de?.tagline ?? p.tagline;
 const body = de?.body ?? p.body;
@@ -35,7 +43,7 @@ const updated = p.pushedAt
 ---
 
 <article class:list={["card", { large }]}>
-  <div class:list={["media", p.screenshotFit]}>
+  <div class:list={["media", p.screenshotFit, { art: !p.screenshot && Art }]}>
     {p.screenshot ? (
       <Image
         src={p.screenshot}
@@ -43,12 +51,14 @@ const updated = p.pushedAt
         widths={[480, 800, 1200, 1600]}
         sizes={
           large
-            ? "(min-width: 68rem) 33rem, (min-width: 48rem) 50vw, 100vw"
-            : "(min-width: 68rem) 21rem, (min-width: 48rem) 33vw, 100vw"
+            ? "(min-width: 95rem) 68rem, (min-width: 48rem) 70vw, 100vw"
+            : "(min-width: 95rem) 33rem, (min-width: 60rem) 35vw, 100vw"
         }
         loading={eager ? "eager" : "lazy"}
         fetchpriority={eager ? "high" : "auto"}
       />
+    ) : Art ? (
+      <Art />
     ) : (
       <div class="placeholder">
         <KzLogo width={96} height={96} aria-hidden="true" />
@@ -79,6 +89,17 @@ const updated = p.pushedAt
         ))}
       </div>
     )}
+    {p.credits && (
+      <p class="credits">
+        {t("projects.with")}{" "}
+        {p.credits.map((c, i) => (
+          <>
+            {i > 0 && ", "}
+            <a href={c.url}>{c.name}</a>
+          </>
+        ))}
+      </p>
+    )}
     {p.tags.length > 0 && (
       <ul class="tags" aria-label={t("projects.tags")}>
         {p.tags.map((t) => (
@@ -89,15 +110,17 @@ const updated = p.pushedAt
     <p class="links">
       {p.demoUrl && (
         <a class="button primary" href={p.demoUrl}>
-          {t("projects.demo")}
+          {de?.demoLabel ?? p.demoLabel ?? t("projects.demo")}
         </a>
       )}
-      <a
-        class:list={["button", { primary: !p.demoUrl && large }]}
-        href={p.repoUrl}
-      >
-        {t("projects.code")}
-      </a>
+      {p.repoUrl && (
+        <a
+          class:list={["button", { primary: !p.demoUrl && large }]}
+          href={p.repoUrl}
+        >
+          {t("projects.code")}
+        </a>
+      )}
     </p>
   </div>
 </article>
@@ -108,7 +131,7 @@ const updated = p.pushedAt
     display: flex;
     flex-direction: column;
     background: var(--bg);
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
     transition:
@@ -139,6 +162,10 @@ const updated = p.pushedAt
   .media.contain img {
     object-fit: contain;
     padding: 0.5rem;
+  }
+  /* A drawing on the lead card keeps its own wide shape. */
+  .large .media.art {
+    aspect-ratio: auto;
   }
   .placeholder {
     height: 100%;
@@ -180,6 +207,10 @@ const updated = p.pushedAt
   }
   .title-link:hover {
     color: var(--accent);
+  }
+  .credits {
+    margin: 0;
+    font-size: 0.97rem;
   }
   .tagline {
     margin: 0;

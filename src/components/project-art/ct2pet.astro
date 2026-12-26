@@ -1,0 +1,122 @@
+---
+/** CT slice in, model in the middle, PET slice out. Drawn, no patient data. */
+// Bar heights of the model block: down to a bottleneck and back up.
+const bars = [150, 110, 70, 40, 70, 110, 150];
+const lungs =
+  "M-22 -52C-60 -66 -98 -34 -100 10C-101 40 -78 50 -54 42C-30 34 -20 18 -20 -8ZM22 -52C60 -66 98 -34 100 10C101 40 78 50 54 42C34 36 40 12 26 0Z";
+---
+
+<svg viewBox="0 0 1000 380" aria-hidden="true" focusable="false">
+  <defs>
+    <path
+      id="ct2pet-body"
+      d="M0 -92C70 -96 138 -62 140 2C141 60 82 88 0 84C-82 88 -141 60 -140 2C-138 -62 -70 -96 0 -92Z"
+    ></path>
+  </defs>
+  <rect width="1000" height="380" fill="#143428"></rect>
+
+  <g transform="translate(190 174)">
+    <rect x="-160" y="-124" width="320" height="248" fill="#091711"></rect>
+    <use
+      href="#ct2pet-body"
+      fill="#8fa396"
+      stroke="#f4f6ea"
+      stroke-width="5"
+    ></use>
+    <path d={lungs} fill="#1d2f27"></path>
+    <path
+      d="M-62 -30L-48 -8L-66 10M-48 -8L-34 -4M66 -30L56 -8L74 8M56 -8L42 -6"
+      fill="none"
+      stroke="#8fa396"
+      stroke-width="4"
+      stroke-linecap="round"
+    ></path>
+    <ellipse cx="12" cy="-14" rx="32" ry="27" fill="#c6d4c4"></ellipse>
+    <circle cx="0" cy="50" r="15" fill="#f4f6ea"></circle>
+    <path
+      d="M0 62v14M-15 54L-32 64M15 54L32 64M-119 -28q-9 26 -3 54M119 -28q9 26 3 54M-70 -70q18 -9 38 -11M70 -70q-18 -9 -38 -11"
+      fill="none"
+      stroke="#f4f6ea"
+      stroke-width="7"
+      stroke-linecap="round"
+    ></path>
+  </g>
+
+  <g
+    fill="none"
+    stroke="#ff8a4c"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M362 174h28M379 162l12 12l-12 12"></path>
+    <path d="M610 174h28M627 162l12 12l-12 12"></path>
+  </g>
+
+  <g transform="translate(500 174)">
+    <rect
+      x="-98"
+      y="-98"
+      width="196"
+      height="196"
+      fill="#3c765a"
+      stroke="#f4f6ea"
+      stroke-width="5"
+    ></rect>
+    {bars.map((h, i) => (
+      <rect
+        x={(i - 3) * 24 - 7}
+        y={-h / 2}
+        width="14"
+        height={h}
+        fill={i === 3 ? "#ff8a4c" : "#f4f6ea"}
+      />
+    ))}
+  </g>
+
+  <g transform="translate(810 174)">
+    <rect x="-160" y="-124" width="320" height="248" fill="#091711"></rect>
+    <use
+      href="#ct2pet-body"
+      fill="#43200f"
+      stroke="#a8481b"
+      stroke-width="5"
+    ></use>
+    <path d={lungs} fill="#221009"></path>
+    <ellipse cx="12" cy="-14" rx="37" ry="32" fill="#c9561f"></ellipse>
+    <path
+      d="M-12 -14a24 20 0 1 1 30 19"
+      fill="none"
+      stroke="#ffc48f"
+      stroke-width="13"
+      stroke-linecap="round"
+    ></path>
+    <circle cx="0" cy="50" r="13" fill="#8a3a16"></circle>
+    <circle cx="-64" cy="2" r="19" fill="#c9561f"></circle>
+    <circle cx="-64" cy="2" r="12" fill="#ff8a4c"></circle>
+    <circle cx="-64" cy="2" r="6" fill="#fff3dc"></circle>
+  </g>
+
+  <g
+    fill="#f4f6ea"
+    font-family="Lato, sans-serif"
+    font-weight="700"
+    font-size="26"
+    text-anchor="middle"
+  >
+    <text x="190" y="342">
+      CT
+    </text>
+    <text x="810" y="342">
+      PET
+    </text>
+  </g>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

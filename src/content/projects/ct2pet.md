@@ -4,14 +4,11 @@ tagline: "Generating PET from CT: an ablation of diffusion and flow models in la
 status: archived # finished; shown as "Completed"
 featured: true
 tags: [PyTorch, diffusion models, flow matching, medical imaging, MONAI]
-screenshot: thesis/figures/qualitative_short.png
-screenshot_fit: contain
-screenshot_alt: Grid of CT slices next to PET predictions from several models (posterior mean, CPDM, concat-diffusion, concat-flow, PMRF) and the ground-truth PET
+# The card uses src/components/project-art/ct2pet.astro instead of a screenshot.
 # German texts (TODO(kacper): review). Missing fields fall back to English.
 de:
   title: CT-zu-PET-Übersetzung auf autoPET
   tagline: "PET aus CT erzeugen: Ablation von Diffusions- und Flow-Modellen im latenten und im Pixelraum"
-  screenshot_alt: Raster aus CT-Schnitten neben PET-Vorhersagen mehrerer Modelle (Posterior Mean, CPDM, Concat-Diffusion, Concat-Flow, PMRF) und der echten PET-Aufnahme
   body: >-
     Die Aufgabe: aus CT-Aufnahmen des autoPET-Datensatzes die zugehörigen
     PET-Bilder erzeugen. Ich habe dafür eine Ablation verschiedener

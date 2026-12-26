@@ -3,7 +3,7 @@
 title: BankGraphExplorer
 tagline: Who owns whom in Austrian banking, as a knowledge graph you can explore and ask questions
 status: archived # finished; shown as "Completed"
-featured: true
+featured: false
 tags: [knowledge graph, GraphRAG, LLM, Neo4j, FastAPI, React]
 screenshot: slides/img/2_bawag.png
 screenshot_alt: BankGraphExplorer showing BAWAG Group's ownership graph, with an entity card listing owners, stakes and source quotes

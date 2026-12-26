@@ -38,6 +38,7 @@ src/
   pages/og/[slug].png.ts       Social preview images, built at build time
   lib/cv.ts, lib/cv-pdf.ts     CV loader/validation and PDF renderer
   lib/og.ts                    OG image list + renderer
+  components/project-art/      Drawings for projects without a screenshot (<slug>.astro)
   scripts/walker.ts            The stick person on the record (canvas)
   scripts/walker-scenery.ts    What is on the record: edit SCENES to change the story
   styles/global.css            Colours, fonts, base styles (tokens at the top)
@@ -100,7 +101,13 @@ malformed or a field is missing.
 3. Optional: `src/content/projects/my-project.md` overrides any field from
    `portfolio.yml` (front matter), and its body becomes the longer
    description on featured cards. Extra local-only fields:
-   `screenshot_fit: contain` (letterbox instead of crop) and `screenshot_alt`.
+   `screenshot_fit: contain` (letterbox instead of crop), `screenshot_alt`,
+   `demo_label` (button text), `credits` (teammates, `name` + `url`) and `screenshot: ./file.png` for an image
+   committed in `src/assets/projects/`.
+
+No public repo? Use only `- slug: my-project` in `projects.config.yml` and put
+everything in the override file, plus `language` and `updated: YYYY-MM-DD`
+(see `geobench.md`).
 
 4. `pnpm build`, commit the updated `src/generated/projects.json` and
    `src/assets/projects/*`, open a PR.
