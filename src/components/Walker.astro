@@ -1,26 +1,21 @@
 ---
 /**
  * The walker on the record (see src/scripts/walker.ts). Fixed behind the page,
- * decorative. "hero" starts big and docks on scroll, "dock" is the side strip.
+ * decorative. Starts big and turns into a strip at the side on scroll.
  */
 import { useTranslations, type Lang } from "~/i18n";
 
 interface Props {
-  mode: "hero" | "dock";
   lang: Lang;
 }
-const { mode, lang } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<canvas
-  class:list={["walker", mode]}
-  data-mode={mode}
-  aria-hidden="true"
-></canvas>
+<canvas class="walker" aria-hidden="true"></canvas>
 <button
   type="button"
-  class:list={["walker-toggle", mode]}
+  class="walker-toggle"
   data-pause={t("walker.pause")}
   data-play={t("walker.play")}
   hidden
@@ -59,12 +54,6 @@ const t = useTranslations(lang);
   }
   .walker-toggle[hidden] {
     display: none;
-  }
-  /* Subpages on small screens need the width for reading. */
-  @media (max-width: 47.99rem) {
-    .dock {
-      display: none;
-    }
   }
   @media print {
     .walker,

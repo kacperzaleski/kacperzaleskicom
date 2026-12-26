@@ -30,8 +30,8 @@ interface Props {
   ogImagePath?: string;
   /** schema.org structured data for this page (see src/lib/seo.ts). */
   jsonLd?: Record<string, unknown>[];
-  /** Show the walker: big on the landing page, or docked at the side. */
-  walker?: "hero" | "dock";
+  /** Show the walker on the record behind the page (landing page). */
+  walker?: boolean;
 }
 
 const path = publicPath(Astro.url.pathname);
@@ -130,8 +130,8 @@ const alternates = isSingleLanguage(basePath(path))
       <script type="application/ld+json" set:html={jsonLdScript(jsonLd)} />
     )}
   </head>
-  <body class={walker && `walker-${walker}`}>
-    {walker && <Walker mode={walker} lang={lang} />}
+  <body class:list={{ "has-walker": walker }}>
+    {walker && <Walker lang={lang} />}
     <a class="skip-link" href="#main">
       {t("skip")}
     </a>
