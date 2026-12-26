@@ -21,7 +21,11 @@ const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
 ---
 
-<BaseLayout title={t("projects.title")} description={t("projects.description")}>
+<BaseLayout
+  walker="dock"
+  title={t("projects.title")}
+  description={t("projects.description")}
+>
   <section class="container intro">
     <p class="eyebrow">{t("projects.title")}</p>
     <h1>{t("projects.heading")}</h1>

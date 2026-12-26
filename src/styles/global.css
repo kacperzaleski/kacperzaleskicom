@@ -25,6 +25,8 @@
   --font-mono:
     ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --measure: 66ch;
+  /* Width of the walker strip. Keep in sync with src/scripts/walker.ts. */
+  --dock: clamp(84px, 27vw, 350px);
   --space: clamp(1rem, 3vw, 1.5rem);
   --radius: 2px;
 }
@@ -45,6 +47,21 @@
   --surface: #091711;
   --border: #2b5a44;
   --accent-soft: #1d4231;
+}
+
+/* Paper: dark text, no green. */
+@media print {
+  :root:root:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #12261d;
+    --muted: #43574c;
+    --border: #b9c7bd;
+    --accent: #b8460f;
+    --accent-text: #b8460f;
+    --accent-soft: #eef3ec;
+  }
 }
 
 *,
@@ -78,6 +95,18 @@ main {
 ::selection {
   background: var(--accent);
   color: var(--accent-contrast);
+}
+
+/* Room for the walker (see Walker.astro). */
+.walker-hero main > :not([data-walker-stage]),
+.walker-hero .site-footer {
+  margin-right: var(--dock);
+}
+
+@media screen and (min-width: 48rem) {
+  .walker-dock > :is(.site-header, main, .site-footer) {
+    margin-right: var(--dock);
+  }
 }
 
 .container {

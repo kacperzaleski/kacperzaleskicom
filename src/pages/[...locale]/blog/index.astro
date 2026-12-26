@@ -9,7 +9,11 @@ const t = useTranslations(lang);
 const posts = await getPosts();
 ---
 
-<BaseLayout title={t("blog.title")} description={t("blog.description")}>
+<BaseLayout
+  walker="dock"
+  title={t("blog.title")}
+  description={t("blog.description")}
+>
   <section class="container blog">
     <p class="eyebrow">{t("blog.title")}</p>
     <h1>{t("blog.heading")}</h1>

@@ -20,7 +20,11 @@ const profiles = cv.links
   });
 ---
 
-<BaseLayout title={t("contact.title")} description={t("contact.description")}>
+<BaseLayout
+  walker="dock"
+  title={t("contact.title")}
+  description={t("contact.description")}
+>
   <section class="container contact">
     <p class="eyebrow">{t("contact.title")}</p>
     <h1>{t("contact.heading")}</h1>
