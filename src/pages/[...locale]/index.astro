@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import ContactForm from "~/components/ContactForm.astro";
 import ProjectMedia from "~/components/ProjectMedia.astro";
 import {
   localeStaticPaths,
@@ -121,6 +122,14 @@ const rows = [
       </div>
     </section>
   )}
+
+  <section class="preview" aria-labelledby="contact">
+    <div class="container">
+      <h2 id="contact">{t("contact.heading")}</h2>
+      <p class="lede">{t("contact.lede")}</p>
+      <ContactForm lang={lang} />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -160,6 +169,11 @@ const rows = [
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .lede {
+    max-width: 36rem;
+    margin: -0.75rem 0 1.75rem;
+    color: var(--muted);
   }
   .projects {
     display: grid;

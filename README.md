@@ -45,6 +45,7 @@ src/
   consts.ts                    Site title, nav, contact email
 projects.config.yml            Which GitHub repos appear on /projects
 scripts/sync-projects.ts       Build-time GitHub sync
+functions/api/contact.ts       Sends the contact form (Cloudflare Pages Function)
 public/                        Copied as-is (favicons, manifest)
 ```
 
@@ -236,6 +237,30 @@ GitHub Actions ──deploy hook (daily / on demand)──┘
 Routing (Compute → Email Service → Email Routing → Routing Rules) forwards it
 to Kacper's Gmail. On the site it's never written into the HTML as a plain
 address; a small inline script builds the link.
+
+## Contact form
+
+The form on the landing page and `/contact` posts to
+`functions/api/contact.ts`, a Cloudflare Pages Function that emails the message
+to Kacper through Cloudflare Email Service. Nothing is stored. Sending to a
+verified destination address is free. If a variable is missing or sending
+fails, the visitor sees the email address instead.
+
+Setup, once, in the Cloudflare dashboard:
+
+1. Compute → Email Service → Email Sending: onboard `kacperzaleski.com`.
+2. My Profile → API Tokens: create a token with only the **Email Sending: Edit**
+   permission.
+3. Workers & Pages → `kacperzaleskicom` → Settings → Variables and Secrets,
+   for Production (and Preview, to test on a PR):
+   - `CF_ACCOUNT_ID`: the account ID
+   - `EMAIL_API_TOKEN` (secret): the token from step 2
+   - `CONTACT_TO` (secret): the inbox, exactly as listed under Email Routing →
+     Destination Addresses
+4. Redeploy; variables only apply to new deployments.
+
+If messages don't arrive, check the deployment's Functions log and the Email
+Service activity log.
 
 ## Legal pages
 

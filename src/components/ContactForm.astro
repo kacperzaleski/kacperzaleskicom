@@ -1,0 +1,151 @@
+---
+/**
+ * Contact form. Posts to functions/api/contact.ts. Works without JavaScript
+ * (the function redirects back to #message-sent or #message-failed); with it,
+ * the page stays put and keeps the text if sending fails.
+ */
+import EmailLink from "~/components/EmailLink.astro";
+import { useTranslations, type Lang } from "~/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<form class="contact-form" method="post" action="/api/contact">
+  <input type="hidden" name="lang" value={lang} />
+  <label>
+    <span>{t("form.name")}</span>
+    <input name="name" autocomplete="name" required maxlength="100" />
+  </label>
+  <label>
+    <span>{t("form.email")}</span>
+    <input
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      maxlength="200"
+    />
+  </label>
+  <label class="wide">
+    <span>{t("form.message")}</span>
+    <textarea name="message" rows="6" required maxlength="5000"></textarea>
+  </label>
+  {/* Only bots see and fill in this one. */}
+  <label class="trap" aria-hidden="true">
+    Website
+    <input name="website" tabindex="-1" autocomplete="off" />
+  </label>
+  <div class="wide send">
+    <button class="button primary">{t("form.send")}</button>
+    <p>
+      {t("form.privacy")} <a href="/datenschutz">Datenschutz</a>
+    </p>
+  </div>
+  <div class="wide" role="status">
+    <p class="note" id="message-sent">
+      {t("form.sent")}
+    </p>
+    <p class="note" id="message-failed">
+      {t("form.failed")} <EmailLink />
+    </p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".contact-form");
+  const button = form?.querySelector("button");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    delete form.dataset.result;
+    let sent = false;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      sent = response.ok;
+    } catch {
+      // Offline or blocked: shown as failed below.
+    }
+    form.dataset.result = sent ? "sent" : "failed";
+    if (sent) form.reset();
+    button.disabled = false;
+  });
+</script>
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.1rem 1.5rem;
+    max-width: 42rem;
+  }
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 700;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 2px solid var(--muted);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .trap {
+    position: absolute;
+    left: -999rem;
+  }
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .send p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .note {
+    display: none;
+    margin: 0;
+    font-weight: 700;
+  }
+  .note:target,
+  [data-result="sent"] #message-sent,
+  [data-result="failed"] #message-failed {
+    display: block;
+  }
+  /* A newer result replaces the one from the address bar. */
+  [data-result="sent"] #message-failed,
+  [data-result="failed"] #message-sent {
+    display: none;
+  }
+</style>

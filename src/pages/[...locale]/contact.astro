@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import ContactForm from "~/components/ContactForm.astro";
 import EmailLink from "~/components/EmailLink.astro";
 import { cv } from "~/lib/cv";
 import { localeStaticPaths, useTranslations, type Lang } from "~/i18n";
@@ -44,6 +45,8 @@ const profiles = cv.links
         </div>
       ))}
     </dl>
+
+    <ContactForm lang={lang} />
   </section>
 </BaseLayout>
 
@@ -60,7 +63,7 @@ const profiles = cv.links
   dl {
     display: grid;
     gap: 1rem;
-    margin: 0;
+    margin: 0 0 2.5rem;
     max-width: 36rem;
   }
   dl > div {
