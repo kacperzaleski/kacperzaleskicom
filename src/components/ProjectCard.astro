@@ -1,10 +1,10 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import ProjectMedia from "~/components/ProjectMedia.astro";
 import { useTranslations, type Lang } from "~/i18n";
+import { projectPath, projectText, type Project } from "~/lib/projects";
 
 interface Props {
-  project: CollectionEntry<"projects">["data"];
+  project: Project;
   /** Featured cards are larger and show the long description. */
   large?: boolean;
   /** First card on the page: load its image eagerly (LCP). */
@@ -15,11 +15,7 @@ interface Props {
 const { project: p, large = false, eager = false, lang } = Astro.props;
 const t = useTranslations(lang);
 
-// German texts from the override's `de:` block, English otherwise.
-const de = lang === "de" ? p.de : undefined;
-const title = de?.title ?? p.title;
-const tagline = de?.tagline ?? p.tagline;
-const body = de?.body ?? p.body;
+const { title, tagline, body, demoLabel } = projectText(p, lang);
 const updated = p.pushedAt
   ? new Date(p.pushedAt).toLocaleDateString(lang === "de" ? "de-AT" : "en-GB", {
       month: "short",
@@ -42,7 +38,7 @@ const updated = p.pushedAt
       )}
     </p>
     <h3>
-      <a href={p.demoUrl ?? p.repoUrl} class="title-link">
+      <a href={projectPath(p.slug, lang)} class="title-link">
         {title}
       </a>
     </h3>
@@ -75,7 +71,7 @@ const updated = p.pushedAt
     <p class="links">
       {p.demoUrl && (
         <a class="button primary" href={p.demoUrl}>
-          {de?.demoLabel ?? p.demoLabel ?? t("projects.demo")}
+          {demoLabel ?? t("projects.demo")}
         </a>
       )}
       {p.repoUrl && (

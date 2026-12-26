@@ -75,4 +75,23 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { projects, blog };
+/**
+ * Long text for a project's own page (/projects/<slug>):
+ * src/content/project-pages/<lang>/<slug>.md. A project without one still gets
+ * a page, with the short description from src/content/projects/<slug>.md.
+ */
+const projectPages = defineCollection({
+  loader: glob({
+    pattern: "{en,de}/*.md",
+    base: "src/content/project-pages",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+  schema: z.object({
+    /** Browser tab and search result title. */
+    title: z.string(),
+    /** Search result text, about 155 characters at most. */
+    description: z.string().max(160),
+  }),
+});
+
+export const collections = { projects, projectPages, blog };

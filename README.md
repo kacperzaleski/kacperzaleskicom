@@ -109,7 +109,11 @@ No public repo? Use only `- slug: my-project` in `projects.config.yml` and put
 everything in the override file, plus `language` and `updated: YYYY-MM-DD`
 (see `geobench.md`).
 
-4. `pnpm build`, commit the updated `src/generated/projects.json` and
+4. Text for the project's own page (`/projects/my-project`, German under
+   `/de`): `src/content/project-pages/en/my-project.md` and
+   `de/my-project.md`, with a `title` and `description` for search results. Without
+   these files the page shows the short description.
+5. `pnpm build`, commit the updated `src/generated/projects.json` and
    `src/assets/projects/*`, open a PR.
 
 **Priority:** GitHub repo facts < `portfolio.yml` < local `.md` override.
@@ -170,7 +174,8 @@ never children's names.
 - Titles and descriptions: `site.title` / `*.description` in
   `src/i18n/index.ts` (keep descriptions under ~155 characters).
 - Structured data (schema.org JSON-LD) in `src/lib/seo.ts`: Person + WebSite on
-  the home page, ProfilePage on the CV, BlogPosting on posts. Built from
+  the home page, ProfilePage on the CV, the project and its breadcrumb on
+  project pages, BlogPosting on posts. Built from
   `cv.yml`. Test a URL with https://search.google.com/test/rich-results.
 - `public/_headers` sets `X-Robots-Tag: noindex` on all `*.pages.dev`
   addresses, so only kacperzaleski.com gets indexed.
