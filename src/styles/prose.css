@@ -1,4 +1,5 @@
-/* Typography for Markdown blog posts (.prose-content wraps <Content />). */
+/* Typography for Markdown text: blog posts and project pages
+   (.prose-content wraps <Content />). */
 
 .prose-content {
   font-size: 1.1rem;

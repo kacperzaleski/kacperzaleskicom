@@ -1,0 +1,191 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import ProjectMedia from "~/components/ProjectMedia.astro";
+import {
+  localeStaticPaths,
+  localize,
+  useTranslations,
+  type Lang,
+} from "~/i18n";
+import {
+  getProjects,
+  projectOgSlug,
+  projectPath,
+  projectText,
+  type Project,
+} from "~/lib/projects";
+import { projectSchema } from "~/lib/seo";
+import "~/styles/prose.css";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return localeStaticPaths().flatMap(({ params, props }) =>
+    projects.map((project) => ({
+      params: { ...params, slug: project.slug },
+      props: { ...props, project },
+    })),
+  );
+}
+
+const { lang, project: p } = Astro.props as { lang: Lang; project: Project };
+const t = useTranslations(lang);
+const { title, tagline, body, demoLabel } = projectText(p, lang);
+
+const page = await getEntry("projectPages", `${lang}/${p.slug}`);
+const Content = page && (await render(page)).Content;
+const description = page?.data.description ?? tagline;
+const others = (await getProjects()).filter((o) => o.slug !== p.slug);
+
+const ogImagePath = `/og/${projectOgSlug(p.slug, lang)}.png`;
+const jsonLd = projectSchema(p, lang, {
+  url: new URL(projectPath(p.slug, lang), Astro.site),
+  image: new URL(ogImagePath, Astro.site),
+  description,
+  parent: t("projects.title"),
+});
+---
+
+<BaseLayout
+  title={page?.data.title ?? title}
+  description={description}
+  ogImagePath={ogImagePath}
+  jsonLd={jsonLd}
+>
+  <article class="container project">
+    <a class="back" href={localize("/projects", lang)}>
+      ← {t("projects.back")}
+    </a>
+    <h1>{title}</h1>
+    <p class="tagline">{tagline}</p>
+    <p class="meta">
+      <span class:list={["status", p.status]}>{t(`status.${p.status}`)}</span>
+      {p.credits && (
+        <span>
+          {t("projects.with")}{" "}
+          {p.credits.map((c, i) => (
+            <>
+              {i > 0 && ", "}
+              <a href={c.url}>{c.name}</a>
+            </>
+          ))}
+        </span>
+      )}
+      {p.tags.length > 0 && <span>{p.tags.join(", ")}</span>}
+    </p>
+    {(p.demoUrl || p.repoUrl) && (
+      <p class="links">
+        {p.demoUrl && (
+          <a class="button primary" href={p.demoUrl}>
+            {demoLabel ?? t("projects.demo")}
+          </a>
+        )}
+        {p.repoUrl && (
+          <a class:list={["button", { primary: !p.demoUrl }]} href={p.repoUrl}>
+            {t("projects.code")}
+          </a>
+        )}
+      </p>
+    )}
+
+    <div class="picture">
+      <ProjectMedia project={p} lang={lang} large eager />
+    </div>
+
+    <div class="prose-content">
+      {Content ? (
+        <Content />
+      ) : (
+        body?.split(/\n\s*\n/).map((para) => <p>{para}</p>)
+      )}
+    </div>
+
+    <nav class="others" aria-labelledby="others-h">
+      <h2 id="others-h">{t("projects.more")}</h2>
+      <ul>
+        {others.map((o) => {
+          const text = projectText(o, lang);
+          return (
+            <li>
+              <a href={projectPath(o.slug, lang)}>{text.title}</a>
+              <span>{text.tagline}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .project {
+    max-width: 50rem;
+    padding-top: clamp(2rem, 6vw, 3.5rem);
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .back:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  }
+  .tagline {
+    margin: 0 0 1rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    color: var(--muted);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .status {
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .status.archived {
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+  }
+  .picture {
+    margin-block: 2.5rem;
+  }
+  .others {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+  }
+  .others h2 {
+    margin: 0 0 1rem;
+  }
+  .others ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .others li {
+    padding-block: 0.6rem;
+  }
+  .others a {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .others span {
+    color: var(--muted);
+  }
+</style>

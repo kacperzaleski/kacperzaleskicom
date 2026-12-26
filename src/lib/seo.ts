@@ -4,8 +4,9 @@
  * The email is deliberately not included (it would be plain text in the HTML).
  */
 import { cvFor } from "~/lib/cv";
-import type { Lang } from "~/i18n";
+import { localize, type Lang } from "~/i18n";
 import type { Post } from "~/lib/blog";
+import { projectText, type Project } from "~/lib/projects";
 
 const SITE_URL = "https://kacperzaleski.com";
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -86,6 +87,45 @@ export function blogPostingSchema(post: Post, url: URL, image: URL): JsonLd {
     publisher: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
   };
+}
+
+/** Project page: the project itself, plus its place under /projects. */
+export function projectSchema(
+  project: Project,
+  lang: Lang,
+  page: { url: URL; image: URL; description: string; parent: string },
+): JsonLd[] {
+  const { title } = projectText(project, lang);
+  return [
+    {
+      "@type": project.repoUrl ? "SoftwareSourceCode" : "CreativeWork",
+      name: title,
+      description: page.description,
+      url: page.url.href,
+      image: page.image.href,
+      inLanguage: lang,
+      keywords: project.tags.join(", ") || undefined,
+      codeRepository: project.repoUrl,
+      programmingLanguage: project.repoUrl ? project.language : undefined,
+      author: [
+        { "@type": "Person", "@id": PERSON_ID, name: "Kacper Zaleski" },
+        ...(project.credits ?? []).map((c) => ({ "@type": "Person", ...c })),
+      ],
+      isPartOf: { "@id": WEBSITE_ID },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: page.parent,
+          item: SITE_URL + localize("/projects", lang),
+        },
+        { "@type": "ListItem", position: 2, name: title, item: page.url.href },
+      ],
+    },
+  ];
 }
 
 /** Serialise for a <script type="application/ld+json">; escapes "<". */

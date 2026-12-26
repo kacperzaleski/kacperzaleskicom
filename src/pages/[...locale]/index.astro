@@ -9,7 +9,7 @@ import {
 } from "~/i18n";
 import { formatDate, getPosts } from "~/lib/blog";
 import { cvFor, formatSpan } from "~/lib/cv";
-import { getProjects } from "~/lib/projects";
+import { getProjects, projectPath, projectText } from "~/lib/projects";
 import { personSchema, websiteSchema } from "~/lib/seo";
 
 export const getStaticPaths = localeStaticPaths;
@@ -55,16 +55,14 @@ const rows = [
       <h2 id="projects">{t("home.projects")}</h2>
       <ul class="projects">
         {projects.map((p) => {
-          const text = lang === "de" ? { ...p, ...p.de } : p;
+          const text = projectText(p, lang);
           return (
             <li>
               <ProjectMedia project={p} lang={lang} />
               <h3>
-                <a href={`${localize("/projects", lang)}#${p.slug}`}>
-                  {text.title ?? p.title}
-                </a>
+                <a href={projectPath(p.slug, lang)}>{text.title}</a>
               </h3>
-              <p>{text.tagline ?? p.tagline}</p>
+              <p>{text.tagline}</p>
             </li>
           );
         })}

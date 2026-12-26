@@ -1,9 +1,16 @@
 import type { APIRoute } from "astro";
 import { OG_PAGES, renderOg, type OgPage } from "~/lib/og";
+import { LANGS } from "~/i18n";
 import { getPosts } from "~/lib/blog";
+import {
+  getProjects,
+  projectOgSlug,
+  projectPath,
+  projectText,
+} from "~/lib/projects";
 
 // Prerendered at build time into dist/og/<slug>.png: fixed pages plus one
-// image per blog post (/og/blog-<post>.png).
+// image per project and language, and one per blog post.
 export async function getStaticPaths() {
   const posts = await getPosts();
   const postPages: OgPage[] = posts.map((post) => ({
@@ -13,7 +20,19 @@ export async function getStaticPaths() {
     title: post.data.title,
     subtitle: post.data.subtitle,
   }));
-  return [...OG_PAGES, ...postPages].map((page) => ({
+  const projectPages: OgPage[] = (await getProjects()).flatMap((p) =>
+    LANGS.map((lang) => {
+      const { title, tagline } = projectText(p, lang);
+      return {
+        slug: projectOgSlug(p.slug, lang),
+        path: projectPath(p.slug, lang),
+        eyebrow: "Kacper Zaleski",
+        title,
+        subtitle: tagline,
+      };
+    }),
+  );
+  return [...OG_PAGES, ...projectPages, ...postPages].map((page) => ({
     params: { slug: page.slug },
     props: { page },
   }));
