@@ -314,6 +314,7 @@ export function renderCvPdf(
       title: v.title,
       where: v.org,
       text: v.text,
+      link: v.url,
     });
   pair(t("cv.interests"), cv.interests);
 

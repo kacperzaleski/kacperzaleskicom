@@ -19,6 +19,7 @@ const url = new URL(localize("/cv", lang), Astro.site);
 interface Row {
   title: string;
   where?: string | undefined;
+  link?: string | undefined;
   when?: string | undefined;
   text?: string;
   highlights?: string[];
@@ -52,6 +53,7 @@ const sections: { id: string; heading: string; rows: Row[] }[] = [
     rows: cv.volunteering.map((v) => ({
       title: v.title,
       where: v.org,
+      link: v.url,
       when: v.start && formatSpan(v.start, v.end, lang),
       text: v.text,
     })),
@@ -102,7 +104,17 @@ const facts = [
             <div class="row">
               <h3>{r.title}</h3>
               {r.when && <p class="when">{r.when}</p>}
-              {r.where && <p class="where">{r.where}</p>}
+              {r.where && (
+                <p class="where">
+                  {r.where}
+                  {r.link && (
+                    <>
+                      {" · "}
+                      <a href={r.link}>{new URL(r.link).hostname}</a>
+                    </>
+                  )}
+                </p>
+              )}
               {r.text && <p class="text">{r.text}</p>}
               {r.highlights && r.highlights.length > 0 && (
                 <ul>
