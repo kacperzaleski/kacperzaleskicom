@@ -26,6 +26,9 @@ generative Modelle dabei landen.
 | Concat-Flow      | Rectified Flow, startet bei Rauschen                   | Zusätzlicher Eingabekanal                                               |
 | PMRF             | Rectified Flow, startet bei einer unscharfen Schätzung | Über diese Schätzung                                                    |
 
+Jedes der vier läuft zweimal, einmal direkt auf Pixeln und einmal im komprimierten
+(latenten) Raum eines Autoencoders. Das ergibt acht Modelle.
+
 Als Referenz dient ein U-Net, das nur den mittleren quadratischen Fehler
 minimiert. Es liefert auch die unscharfe Schätzung, bei der PMRF startet.
 
@@ -33,7 +36,7 @@ minimiert. Es liefert auch die unscharfe Schätzung, bei der PMRF startet.
 
 - Alle Modelle trainieren auf denselben 64×64-Schichten von Kopf und Rumpf aus
   autoPET.
-- Getestet wird auf denselben Schichten von 12 Patientinnen und Patienten, die
+- Getestet wird auf denselben 296 Schichten von 12 Patientinnen und Patienten, die
   nicht in den Trainingsdaten vorkommen.
 - Rund 89 % eines PET-Bilds sind fast null, deshalb schneidet im Schnitt schon
   ein leeres Bild gut ab. Der Fehler wird daher zusätzlich nur dort gemessen, wo
@@ -43,17 +46,54 @@ minimiert. Es liefert auch die unscharfe Schätzung, bei der PMRF startet.
 
 ## Was herauskam
 
-- PMRF erzeugte die realistischsten Bilder, mit den niedrigsten Werten bei FID
-  und KID.
-- Der Vorsprung auf das andere Flow-Modell ist bei diesen Metriken nicht
-  statistisch signifikant.
-- Das U-Net hat einen niedrigen Pixelfehler, seine Bilder sind aber sichtbar
-  unscharf.
-- Die von Hand entworfenen Attention- und Schwächungskarten von CPDM machten die
-  Bilder nicht realistischer als einfache Konkatenation.
+PMRF im Pixelraum erzeugte die realistischsten Bilder und blieb dabei
+einigermaßen genau. CPDM im Pixelraum ist das Gegenteil: in der Struktur am
+nächsten am echten PET, aber am wenigsten realistisch.
+
+**Im Pixelraum:**
+
+| Modell           |    SSIM ↑ | SSIM Läsionen ↑ |    FID ↓ |     KID ↓ |
+| ---------------- | --------: | --------------: | -------: | --------: |
+| U-Net            |     0,907 |           0,536 |     77,4 |     0,037 |
+| CPDM             | **0,925** |       **0,535** |     91,5 |     0,055 |
+| Concat-Diffusion |     0,850 |           0,470 |     60,4 |     0,017 |
+| Concat-Flow      |     0,817 |           0,466 |     47,3 |     0,011 |
+| PMRF             |     0,890 |           0,457 | **41,8** | **0,008** |
+
+**Im latenten Raum:**
+
+| Modell           | SSIM ↑ | SSIM Läsionen ↑ | FID ↓ | KID ↓ |
+| ---------------- | -----: | --------------: | ----: | ----: |
+| U-Net            |  0,867 |           0,442 |  61,3 | 0,023 |
+| CPDM             |  0,868 |           0,449 |  59,8 | 0,023 |
+| Concat-Diffusion |  0,811 |           0,371 |  62,8 | 0,019 |
+| Concat-Flow      |  0,852 |           0,401 |  56,7 | 0,019 |
+| PMRF             |  0,859 |           0,427 |  56,0 | 0,018 |
+
+SSIM misst die strukturelle Ähnlichkeit zum echten PET. FID und KID messen, wie
+realistisch die Bilder insgesamt wirken. Fett ist das beste generative Modell.
+
+- **Startpunkt.** Beide Flows sind dieselbe Methode und unterscheiden sich darin,
+  wo sie starten. Der Start bei der unscharfen Schätzung statt bei Rauschen senkt
+  den FID von 47,3 auf 41,8. Der KID-Abstand zwischen den beiden ist nach
+  Korrektur nicht statistisch signifikant. Der Vorsprung von PMRF auf beide
+  Diffusionsmodelle im Pixelraum ist es.
+- **Karten von Hand.** Die Attention- und Schwächungskarten von CPDM verbessern
+  die Struktur in Läsionen, aber nicht den Realismus.
+- **Pixelraum oder latenter Raum.** Der Pixelraum liefert bei allen vier
+  Architekturen bessere Strukturen in Läsionen. Beim Realismus hilft er den
+  Flows, macht bei Concat-Diffusion keinen klaren Unterschied und schadet CPDM.
+
+Soweit ich weiß, wurde PMRF davor noch nicht für CT-zu-PET verwendet. Alle Details
+samt statistischen Tests stehen in der [Bachelorarbeit (PDF, Englisch)](https://github.com/kacperzaleski/practical-work-CT2PET/blob/main/thesis/Zaleski_Kacper-Thesis-BSc-CT2PET_Translation.pdf).
 
 ## Grenzen
 
-Alles wurde auf einer CPU mit 64×64 Pixeln trainiert, und das Testset ist klein.
-Die Ergebnisse zeigen, wie die Architekturen unter gleichen Bedingungen
-abschneiden, nicht dass eine davon klinisch einsetzbar wäre.
+- **Zu schwache Aufnahme.** Alle Modelle treffen besser, wo Tracer aufgenommen
+  wird, als wie viel. In Läsionen erreichen sie nur etwa 40 bis 55 % des echten
+  Werts.
+- **Wenig Daten.** Trainiert wurde auf einer CPU mit 5.000 Schichten von 25
+  Personen. Alle hatten den Tracer FDG, 5 der 12 Testpersonen aber einen anderen
+  (PSMA).
+- **Geringe Auflösung.** Bei 64×64 Pixeln ist nichts davon klinisch einsetzbar. Die
+  Ergebnisse vergleichen Architekturen unter gleichen Bedingungen.
