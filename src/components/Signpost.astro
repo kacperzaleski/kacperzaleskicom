@@ -1,5 +1,6 @@
 ---
 /** Two signs on a post, the way out of the landing page. */
+import SignBoard from "~/components/SignBoard.astro";
 import { localize, useTranslations, type Lang } from "~/i18n";
 
 interface Props {
@@ -14,12 +15,12 @@ const t = useTranslations(lang);
     <path class="post" d="M74 5V120"></path>
     <path d="M36 121H122M50 120l-4-8M57 120l1-10M92 120l3-9M100 120l6-7"></path>
   </svg>
-  <a class="right" href={localize("/projects", lang)}>
+  <SignBoard to="right" colour="accent" href={localize("/projects", lang)}>
     {t("nav.projects")}
-  </a>
-  <a class="left" href={localize("/cv", lang)}>
+  </SignBoard>
+  <SignBoard to="left" href={localize("/cv", lang)}>
     {t("nav.cv")}
-  </a>
+  </SignBoard>
 </div>
 
 <style>
@@ -46,76 +47,10 @@ const t = useTranslations(lang);
   .post {
     stroke-width: 7;
   }
-  a {
-    position: relative;
-    isolation: isolate;
-    display: block;
-    width: fit-content;
-    height: calc(46 * var(--unit));
-    font: 700 calc(25 * var(--unit)) / calc(44 * var(--unit))
-      var(--font-display);
-    text-decoration: none;
-    rotate: var(--tilt);
-  }
-  /* The board: a cream arrow with a smaller, filled one on top. */
-  a::before,
-  a::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: var(--text);
-    clip-path: var(--arrow);
-  }
-  a::after {
-    inset: 2.5px 4px 2.5px 2.5px;
-    background: var(--board);
-  }
-  .right {
-    --tilt: -3deg;
-    --board: var(--accent);
-    --arrow: polygon(
-      0 0,
-      calc(100% - 0.55em * 2) 0,
-      100% 50%,
-      calc(100% - 0.55em * 2) 100%,
-      0 100%
-    );
+  .signpost > :global(.right) {
     margin-left: calc(30 * var(--unit));
-    padding: 0 calc(44 * var(--unit)) 0 calc(18 * var(--unit));
-    color: var(--accent-contrast);
-    transform-origin: calc(44 * var(--unit)) 50%;
   }
-  .left {
-    --tilt: 2.5deg;
-    --board: var(--surface);
-    --arrow: polygon(
-      calc(0.55em * 2) 0,
-      100% 0,
-      100% 100%,
-      calc(0.55em * 2) 100%,
-      0 50%
-    );
+  .signpost > :global(.left) {
     margin-top: calc(5 * var(--unit));
-    padding: 0 calc(26 * var(--unit)) 0 calc(42 * var(--unit));
-    color: var(--text);
-    transform-origin: calc(74 * var(--unit)) 50%;
-  }
-  .left::after {
-    inset: 2.5px 2.5px 2.5px 4px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    a:hover,
-    a:focus-visible {
-      animation: wobble 0.6s ease-out;
-    }
-  }
-  @keyframes wobble {
-    30% {
-      rotate: calc(var(--tilt) + 5deg);
-    }
-    65% {
-      rotate: calc(var(--tilt) - 3deg);
-    }
   }
 </style>
