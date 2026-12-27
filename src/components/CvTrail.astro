@@ -1,0 +1,306 @@
+---
+/**
+ * The CV as a trail up a mountain, from cv.yml. Newest first in the HTML: on
+ * narrow screens it reads top down, on wide ones it climbs from left to right.
+ */
+import { localize, useTranslations, type Lang } from "~/i18n";
+import { cvFor, formatSpan } from "~/lib/cv";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const cv = cvFor(lang);
+
+const stops = [
+  ...cv.experience.map((e) => ({ ...e, where: e.org })),
+  ...cv.education.map((e) => ({
+    ...e,
+    title: e.degree,
+    where: e.institution,
+  })),
+]
+  // One-month internships stay on the full CV.
+  .filter((s) => s.start !== s.end)
+  .sort((a, b) => b.start.localeCompare(a.start));
+
+// Wide layout, on a 1000 x 760 box: stop 0 is the summit.
+const count = stops.length;
+const LEFT = 48;
+const step = (1000 - LEFT) / count;
+const spots = stops.map((_, i) => {
+  const along = count - 1 - i;
+  return {
+    x: LEFT + along * step,
+    y: 545 - 369 * (along / Math.max(1, count - 1)) ** 1.25,
+  };
+});
+const climb = [...spots].reverse().flatMap(({ x, y }, i) => [
+  [x, y],
+  [x + step * 0.6, i === count - 1 ? y + 14 : y + (i % 2 ? 9 : -8)],
+]);
+const ridge = `M0 578L${climb.map((p) => p.map(Math.round).join(" ")).join("L")}L1000 150`;
+
+// Narrow layout: the path swings between two sides.
+const side = (i: number) => (i % 2 ? 32 : 58);
+---
+
+<section aria-labelledby="cv">
+  <div class="container head">
+    <h2 id="cv">{t("home.cv")}</h2>
+  </div>
+  <svg
+    class="wide"
+    viewBox="0 0 1000 760"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      class="far"
+      d="M430 470L555 250 597 300 680 130 750 230 820 120 903 210 1000 90V760H430Z"
+    ></path>
+    <path class="hill" d={`${ridge}V760H0Z`}></path>
+    <path class="line" d={ridge}></path>
+  </svg>
+  <span class="sun" aria-hidden="true"></span>
+  <svg
+    class="narrow"
+    viewBox="0 0 1180 120"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      class="hill"
+      d="M0 96L58 112 150 54 215 80 300 4 393 74 480 30 560 88 690 16 800 84 900 40 1010 96 1100 22 1180 60V120H0Z"
+    ></path>
+    <path
+      class="line"
+      d="M0 96L58 112 150 54 215 80 300 4 393 74 480 30 560 88 690 16 800 84 900 40 1010 96 1100 22 1180 60"
+    ></path>
+  </svg>
+  <div class="trail">
+    <ol>
+      {stops.map((s, i) => (
+        <li
+          style={`--x:${(spots[i]!.x / 10).toFixed(2)}%;--y:${Math.round(spots[i]!.y)}px;--side:${side(i)}px`}
+        >
+          {i < count - 1 && (
+            <svg
+              class="path"
+              viewBox="0 0 90 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d={`M${side(i)} 0C${side(i) + (i % 2 ? -14 : 14)} 45 ${side(i + 1) + (i % 2 ? 14 : -14)} 55 ${side(i + 1)} 100`}
+              ></path>
+            </svg>
+          )}
+          {i === 0 ? (
+            <svg
+              class="flag"
+              viewBox="0 0 46 62"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M4 60V4"></path>
+              <path class="cloth" d="M4 4l38 11L4 27Z"></path>
+            </svg>
+          ) : (
+            <span class="stop" aria-hidden="true"></span>
+          )}
+          <span class="when">{formatSpan(s.start, s.end, lang)}</span>
+          <strong>{s.where}</strong>
+          <span class="what">{s.title}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="actions">
+      <a class="button" href={localize("/cv", lang)}>
+        {t("home.fullCv")}
+      </a>
+      <a class="button" href={localize("/cv.pdf", lang)} download>
+        {t("cv.download")}
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    overflow: hidden;
+  }
+  .head {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(2.5rem, 7vh, 4rem);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1;
+  }
+  .hill {
+    fill: var(--hill);
+  }
+  .far {
+    fill: var(--accent-soft);
+  }
+  .line {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .wide,
+  .sun {
+    display: none;
+  }
+  .narrow {
+    display: block;
+    width: 1180px;
+    margin-top: 1.5rem;
+  }
+  .trail {
+    background: var(--hill);
+    padding-bottom: 2.5rem;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding: 0 var(--space) 1.5rem 6.25rem;
+    line-height: 1.3;
+    hyphens: auto;
+  }
+  .when,
+  .what,
+  strong {
+    display: block;
+  }
+  .when {
+    color: var(--accent-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  strong {
+    margin-block: 0.15rem;
+    font: 700 1.2rem/1.15 var(--font-display);
+  }
+  .what {
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+  .stop {
+    position: absolute;
+    left: var(--side);
+    top: 0.6rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 3px solid var(--text);
+    border-radius: 50%;
+    background: var(--accent);
+    translate: -50% -50%;
+  }
+  .flag {
+    position: absolute;
+    left: calc(var(--side) - 4px);
+    top: -4.2rem;
+    width: 46px;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cloth {
+    fill: var(--accent);
+    stroke-width: 2.5;
+  }
+  .path {
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    width: 90px;
+    height: 100%;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1 9;
+  }
+  .path path {
+    vector-effect: non-scaling-stroke;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
+    padding-inline: 6.25rem var(--space);
+  }
+
+  @media (min-width: 72rem) {
+    section {
+      height: 47.5rem;
+    }
+    .narrow,
+    .path {
+      display: none;
+    }
+    .wide {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 760px;
+    }
+    .sun {
+      position: absolute;
+      left: 75.7%;
+      top: 86px;
+      display: block;
+      width: 62px;
+      height: 62px;
+      border: 3px solid var(--text);
+      border-radius: 50%;
+      background: var(--accent);
+      translate: -50% -50%;
+    }
+    .trail {
+      position: static;
+      padding: 0;
+      background: none;
+    }
+    li {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: min(10.7%, 13rem);
+      padding: 1.6rem 0 0;
+    }
+    .stop {
+      left: 0;
+      top: 0;
+    }
+    .flag {
+      left: -4px;
+      top: -60px;
+    }
+    .actions {
+      position: absolute;
+      top: calc(clamp(2.5rem, 7vh, 4rem) + 5.25rem);
+      left: calc((100% - 68rem) / 2 + var(--space));
+      margin: 0;
+      padding: 0;
+    }
+  }
+</style>
