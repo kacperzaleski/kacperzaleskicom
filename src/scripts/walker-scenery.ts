@@ -123,7 +123,7 @@ export const SCENES: Scene[] = [
 export const FRIENDS = [
   { at: 70, place: 11, hat: "cap" },
   { at: 78, place: 21, hat: "beanie" },
-  { at: 84, place: -12, hat: "bun" },
+  { at: 84, place: -12, hat: "curls" },
 ] as const;
 export const CAMP = 150;
 export type Friend = (typeof FRIENDS)[number];
