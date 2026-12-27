@@ -1,0 +1,138 @@
+---
+/** Projects as full-width bands, picture and text swapping sides. */
+import ProjectMedia from "~/components/ProjectMedia.astro";
+import { localize, useTranslations, type Lang } from "~/i18n";
+import { projectPath, projectText, type Project } from "~/lib/projects";
+
+interface Props {
+  projects: Project[];
+  lang: Lang;
+}
+const { projects, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section aria-labelledby="projects">
+  <div class="container head">
+    <h2 id="projects">{t("home.projects")}</h2>
+    <a class="button" href={localize("/projects", lang)}>
+      {t("home.allProjects")}
+    </a>
+  </div>
+  <ul>
+    {projects.map((p) => {
+      const text = projectText(p, lang);
+      return (
+        <li>
+          <div class="picture">
+            <ProjectMedia project={p} lang={lang} />
+          </div>
+          <div class="text">
+            <h3>
+              <a href={projectPath(p.slug, lang)}>{text.title}</a>
+            </h3>
+            <p>{text.tagline}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  section {
+    /* Left edge of the page's content. */
+    --edge: calc(max(0px, (100vw - 68rem) / 2) + var(--space));
+    background: var(--surface);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: clamp(2.5rem, 7vh, 4rem) clamp(1.5rem, 4vh, 2.5rem);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    background: var(--surface);
+  }
+  li:nth-child(3n + 2) {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  li:nth-child(3n) {
+    background: var(--paper);
+    color: var(--paper-text);
+  }
+  .picture {
+    overflow: hidden;
+  }
+  .picture :global(.media) {
+    border: 0;
+  }
+  .text {
+    padding: 1.25rem var(--space) 1.75rem;
+  }
+  h3 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.03;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: inherit;
+  }
+  /* The whole band is clickable. */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  h3 a:focus-visible {
+    outline-color: currentcolor;
+  }
+  p {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1.06rem, 1.5vw, 1.3rem);
+    line-height: 1.4;
+  }
+  @media (min-width: 48rem) {
+    li {
+      grid-template-columns: 57% 1fr;
+      align-items: center;
+    }
+    .text {
+      padding: 1.5rem var(--space) 1.5rem clamp(1.5rem, 4.5vw, 4rem);
+    }
+    li:nth-child(even) {
+      grid-template-columns: 1fr 57%;
+    }
+    li:nth-child(even) .picture {
+      order: 1;
+    }
+    li:nth-child(even) .text {
+      padding: 1.5rem 2rem 1.5rem var(--edge);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .picture :global(.media) {
+      transition: transform 500ms;
+    }
+    li:hover .picture :global(.media) {
+      transform: scale(1.04);
+    }
+  }
+</style>
