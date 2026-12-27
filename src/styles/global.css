@@ -25,8 +25,6 @@
   --font-mono:
     ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --measure: 66ch;
-  /* Width of the walker strip. Keep in sync with src/scripts/walker.ts. */
-  --dock: clamp(84px, 27vw, 350px);
   --space: clamp(1rem, 3vw, 1.5rem);
   --radius: 2px;
 }
@@ -95,12 +93,6 @@ main {
 ::selection {
   background: var(--accent);
   color: var(--accent-contrast);
-}
-
-/* Room for the walker (see Walker.astro). */
-.has-walker main > :not([data-walker-stage]),
-.has-walker .site-footer {
-  margin-right: var(--dock);
 }
 
 .container {

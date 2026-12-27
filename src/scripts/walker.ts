@@ -2,10 +2,10 @@
  * A stick person walking on a spinning record while the needle draws the world
  * ahead. Plain canvas, no library.
  *
- * Starts big; scrolling turns it 90 degrees into the dock, a strip on the right.
+ * It fills the first screen and scrolls away with it.
  *
- * Runs until paused. With prefers-reduced-motion it starts paused, scrolling
- * doesn't spin the record, and the turn happens in one step.
+ * Runs until paused. With prefers-reduced-motion it starts paused and scrolling
+ * doesn't spin the record.
  */
 import {
   HOP_DELAY,
@@ -46,7 +46,6 @@ const FLASH_AHEAD = 8;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const ease = (t: number) => t * t * (3 - 2 * t);
 /** Degrees wrapped to -180..180. */
 const wrap = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
 
@@ -101,7 +100,6 @@ export function startWalker(
   let spin = 8;
   let playing = !reduced;
   let radius = UNIT;
-  let turned = 0;
   let lastTime = 0;
   let lastScroll = scrollY;
   let frame = 0;
@@ -153,27 +151,17 @@ export function startWalker(
       canvas.height = Math.round(h * ratio);
     }
 
-    const scrolled = clamp(scrollY / (h * 0.85));
-    turned = reduced ? Number(scrolled > 0.5) : ease(scrolled);
-    const s = turned;
     const wide = w > 760;
-    // Keep in sync with --dock in global.css.
-    const dock = clamp(w * 0.27, 84, 350);
-    const R1 = Math.min(h * 0.6, (dock * 0.62) / 0.42);
-    // On phones the record starts at its docked size, below the buttons, and
-    // centred in whatever room is left there.
+    // Phones: a smaller record below the signs, centred in the room left there.
     // Phones held sideways: keep the scenery below the menu.
-    const R0 = wide
+    const R = wide
       ? Math.min(w * 0.33, h < 600 ? (h * 0.82 - 76) / 1.45 : h * 0.54)
-      : R1;
+      : Math.min(h * 0.6, w * 0.4);
     const top = above ? above.getBoundingClientRect().bottom + scrollY : 0;
-    const art = R0 * (SKY / UNIT + 2);
-    const below = top + Math.max(0, h - top - art) / 2 + art - R0;
-    const R = mix(R0, R1, s);
-    const cx = mix(wide ? w * 0.69 : w * 0.5, w - dock + 1.42 * R1, s);
-    const cy =
-      mix(wide ? h * 0.82 : below, h * 0.5, s) -
-      Math.sin(Math.PI * s) * h * 0.06;
+    const art = R * (SKY / UNIT + 2);
+    const below = top + Math.max(0, h - top - art) / 2 + art - R;
+    const cx = wide ? w * 0.69 : w * 0.5;
+    const cy = wide ? h * 0.82 : below;
     const k = R / UNIT;
     radius = R;
 
@@ -181,7 +169,6 @@ export function startWalker(
     x.clearRect(0, 0, w, h);
     x.lineCap = x.lineJoin = "round";
     x.translate(cx, cy);
-    x.rotate(-90 * s * RAD);
 
     /** Run `f` standing on the rim at `deg` from the walker. */
     const onRim = (deg: number, f: () => void) => {
@@ -272,7 +259,7 @@ export function startWalker(
       drawKacper({ doing, amount, step, time, flash }, spin);
     });
 
-    // Tone arm. Lifts away while the record turns so it never crosses text.
+    // Tone arm
     const at = (deg: number, r: number): Pt => [
       R * r * Math.sin(deg * RAD),
       -R * r * Math.cos(deg * RAD),
@@ -280,7 +267,6 @@ export function startWalker(
     const tip = at(NEEDLE, 1);
     const elbow = at(NEEDLE - 13, 1.12);
     const pivot = at(-104, 1.3);
-    x.globalAlpha = clamp(Math.abs(s - 0.5) * 5 - 1.5);
     line([pivot, elbow, tip], colours.text, 6 * k);
     dot(...pivot, 20 * k, colours.text);
     line(
@@ -289,7 +275,6 @@ export function startWalker(
       13 * k,
     );
     dot(...tip, 3.5 * k, colours.text);
-    x.globalAlpha = 1;
   }
 
   const tick = (now: number) => {
@@ -298,8 +283,8 @@ export function startWalker(
     lastTime = now;
     if (playing) spin += (elapsed / 1000) * DEG_PER_SECOND;
     draw(now / 1000);
-    // Background tab: stop the loop.
-    if (playing && !document.hidden) request();
+    // Scrolled past, or a background tab: stop the loop.
+    if (playing && !document.hidden && scrollY < canvas.clientHeight) request();
   };
   const request = () => {
     if (!frame) frame = requestAnimationFrame(tick);
@@ -310,9 +295,7 @@ export function startWalker(
     () => {
       const moved = scrollY - lastScroll;
       lastScroll = scrollY;
-      // Docked, the ground moves at the same speed as the page.
-      if (!reduced)
-        spin += (clamp(moved, -160, 160) / radius / RAD) * mix(0.35, 1, turned);
+      if (!reduced) spin += (clamp(moved, -160, 160) / radius / RAD) * 0.35;
       request();
     },
     { passive: true },
@@ -357,7 +340,14 @@ export function startWalker(
     "change",
     refresh,
   );
-  new ResizeObserver(request).observe(canvas);
+  // The canvas ends where the first screen does.
+  const fit = () => {
+    if (stage)
+      canvas.style.height = `${stage.offsetTop + stage.offsetHeight}px`;
+    request();
+  };
+  new ResizeObserver(fit).observe(stage ?? canvas);
+  addEventListener("resize", fit);
   document.addEventListener("visibilitychange", request);
   label();
   refresh();

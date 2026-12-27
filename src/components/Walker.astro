@@ -1,7 +1,7 @@
 ---
 /**
- * The walker on the record (see src/scripts/walker.ts). Fixed behind the page,
- * decorative. Starts big and turns into a strip at the side on scroll.
+ * The walker on the record (see src/scripts/walker.ts). Behind the first screen
+ * and scrolls away with it. Decorative.
  */
 import { useTranslations, type Lang } from "~/i18n";
 
@@ -36,11 +36,11 @@ const t = useTranslations(lang);
 
 <style>
   .walker {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    inset: 0 0 auto;
     z-index: -1;
     width: 100%;
-    height: 100%;
+    height: 100svh;
     pointer-events: none;
   }
   .walker-toggle {
