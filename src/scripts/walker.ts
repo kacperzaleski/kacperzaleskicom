@@ -35,6 +35,8 @@ const NEEDLE = -40;
 /** Ground covered by one full step cycle, in scenery units. */
 const STRIDE = 67;
 const DEG_PER_SECOND = 9.5;
+/** Room for the scenery above the rim, in scenery units. */
+const SKY = 175;
 /** Size of the people compared to the scenery. */
 const PERSON = 1.2;
 /** Degrees the record turns while the camera flash fades. */
@@ -93,6 +95,8 @@ export function startWalker(
   const intro = "intro" in document.documentElement.dataset;
 
   const { drawKacper, drawFriend } = createFigures(x);
+
+  const above = document.querySelector("[data-walker-above]");
 
   let spin = 8;
   let playing = !reduced;
@@ -155,14 +159,20 @@ export function startWalker(
     const wide = w > 760;
     // Keep in sync with --dock in global.css.
     const dock = clamp(w * 0.27, 84, 350);
-    const R0 = wide
-      ? Math.min(w * 0.33, h * 0.54)
-      : Math.min(w * 0.62, h * 0.4);
     const R1 = Math.min(h * 0.6, (dock * 0.62) / 0.42);
+    // On phones the record starts at its docked size, below the buttons, and
+    // centred in whatever room is left there.
+    // Phones held sideways: keep the scenery below the menu.
+    const R0 = wide
+      ? Math.min(w * 0.33, h < 600 ? (h * 0.82 - 76) / 1.45 : h * 0.54)
+      : R1;
+    const top = above ? above.getBoundingClientRect().bottom + scrollY : 0;
+    const art = R0 * (SKY / UNIT + 2);
+    const below = top + Math.max(0, h - top - art) / 2 + art - R0;
     const R = mix(R0, R1, s);
-    const cx = mix(wide ? w * 0.69 : w * 0.52, w - dock + 1.42 * R1, s);
+    const cx = mix(wide ? w * 0.69 : w * 0.5, w - dock + 1.42 * R1, s);
     const cy =
-      mix(wide ? h * 0.82 : h * 0.8, h * 0.5, s) -
+      mix(wide ? h * 0.82 : below, h * 0.5, s) -
       Math.sin(Math.PI * s) * h * 0.06;
     const k = R / UNIT;
     radius = R;
@@ -324,8 +334,9 @@ export function startWalker(
     addEventListener(end, () => (dragX = null));
 
   const label = () => {
-    button.textContent =
-      (playing ? button.dataset.pause : button.dataset.play) ?? "";
+    const text = (playing ? button.dataset.pause : button.dataset.play) ?? "";
+    button.ariaLabel = button.title = text;
+    button.toggleAttribute("data-paused", !playing);
   };
   button.addEventListener("click", () => {
     playing = !playing;
