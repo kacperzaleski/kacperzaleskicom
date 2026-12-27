@@ -118,6 +118,7 @@ const nav = NAV.filter((item) => item.href !== "/blog" || hasPosts);
     }
   }
   .brand {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
@@ -126,6 +127,12 @@ const nav = NAV.filter((item) => item.href !== "/blog" || hasPosts);
     font-size: 1.3rem;
     color: var(--text);
     text-decoration: none;
+  }
+  @container (max-width: 23.5rem) {
+    .brand {
+      gap: 0.4rem;
+      font-size: 1.12rem;
+    }
   }
   .brand svg {
     width: 2.1rem;
