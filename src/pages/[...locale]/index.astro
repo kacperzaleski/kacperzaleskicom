@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import ProjectMedia from "~/components/ProjectMedia.astro";
+import Signpost from "~/components/Signpost.astro";
 import {
   localeStaticPaths,
   localize,
@@ -39,14 +40,7 @@ const rows = [
         Kacper <br />
         Zaleski
       </h1>
-      <div class="actions" data-walker-above>
-        <a class="button primary" href={localize("/projects", lang)}>
-          {t("home.ctaProjects")}
-        </a>
-        <a class="button" href={localize("/cv", lang)}>
-          {t("home.ctaCv")}
-        </a>
-      </div>
+      <Signpost lang={lang} />
     </div>
   </section>
 
@@ -143,9 +137,6 @@ const rows = [
     flex-wrap: wrap;
     gap: 0.75rem;
     width: fit-content;
-  }
-  .actions .button:not(.primary) {
-    background: var(--bg);
   }
   .preview {
     padding-block: clamp(3rem, 8vh, 5.5rem);
