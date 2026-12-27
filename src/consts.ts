@@ -4,10 +4,10 @@ export const SITE = {
 
 // Adding a section = add a page under src/pages/[...locale]/, an entry here,
 // and its label in both languages in src/i18n/index.ts.
+// CV and projects are not in the menu: the signs on the landing page and in the
+// footer lead there.
 export const NAV = [
   { href: "/", key: "nav.home" },
-  { href: "/cv", key: "nav.cv" },
-  { href: "/projects", key: "nav.projects" },
   { href: "/blog", key: "nav.blog" },
   { href: "/contact", key: "nav.contact" },
 ] as const;

@@ -153,9 +153,9 @@ export function startWalker(
 
     const wide = w > 760;
     // Phones: a smaller record below the signs, centred in the room left there.
-    // Phones held sideways: keep the scenery below the menu.
+    // Anywhere wider: keep the scenery below the menu.
     const R = wide
-      ? Math.min(w * 0.33, h < 600 ? (h * 0.82 - 76) / 1.45 : h * 0.54)
+      ? Math.min(w * 0.33, h * 0.54, (h * 0.82 - 76) / 1.45)
       : Math.min(h * 0.6, w * 0.4);
     const top = above ? above.getBoundingClientRect().bottom + scrollY : 0;
     const art = R * (SKY / UNIT + 2);
