@@ -23,6 +23,8 @@ const MINT = "#a9cdb8";
 const RUST = "#b5492a";
 const SAND = "#dcc48e";
 const BROWN = "#6b4428";
+const BLONDE = "#f2c75c";
+const BLONDE_SHADE = "#c98f35";
 export const HAIR = "#8a5a34";
 const SHADE = "rgb(18 38 29 / 0.28)";
 
@@ -59,6 +61,31 @@ export const HAIR_PATH =
   "M10.6 -3L8.4 -4.8L7.2 -2.2L5 -4.8L3.4 -1.8L1 -4.6C.6 -2.6 .4 -.6 .2 2.4L-1.6 -.4C-3.4 -1.6 -5.6 -1 -6.6 1.4C-6.8 4 -7 6 -7.6 8L-8.6 10.4L-10.2 9L-12.8 10.4L-12.4 7.4C-11.8 5.6 -11.5 4 -11.6 2.4L-13.8 2.2C-12.8 .4 -12.8 -1.4 -13 -3C-13 -7 -10.8 -11.6 -6 -13L-5.8 -14.8L-2.8 -13.9L-1.2 -15.2L1 -13.8C6.4 -13.4 10.6 -9 10.6 -3Z";
 export const MOUSTACHE =
   "M12.4 3C9.8 2.3 7 2.7 4.8 4.2C4 4.7 3.3 4.6 2.6 4C3.2 6.4 5.6 7.3 8 6.6C9.8 6.1 11.4 5.9 12.6 5Z";
+
+// Shoulder-length curls, as [x, y, radius]: behind the face and over it.
+const CURLS: Record<"back" | "front", [number, number, number][]> = {
+  back: [
+    [-9, 0, 5.5],
+    [-12, 5, 5],
+    [-9.5, 10, 5.2],
+    [-13, 13.5, 4.4],
+    [-7, 15.5, 4.6],
+    [-3, 11, 4.6],
+  ],
+  front: [
+    [8, -8.6, 3.6],
+    [3.6, -11.6, 4.6],
+    [-2.5, -12.6, 5],
+    [-8, -9.8, 5],
+    [-11.6, -4.4, 4.8],
+    [-3, -7.4, 5],
+    [-7, -2, 4.6],
+    [-9.6, 3, 4.4],
+    [-6.6, 7, 3.8],
+  ],
+};
+const CURL_LINES =
+  "M1.6 -12.6A2.4 2.4 0 1 1 4.6 -9.8M-5 -13A2.6 2.6 0 1 1 -1.6 -10.2M-10.6 -9.4A2.4 2.4 0 1 1 -7 -7.4M-13.4 -2.8A2.3 2.3 0 1 1 -10 -1M-8.6 -1A2.2 2.2 0 1 1 -5.4 .4M-12 6.6A2.3 2.3 0 1 1 -8.6 8M-14.6 13.6A2.1 2.1 0 1 1 -11.6 15M-8.4 15.4A2.1 2.1 0 1 1 -5.4 16.6";
 
 export interface Look {
   doing: Doing;
@@ -385,7 +412,7 @@ export function createFigures(x: CanvasRenderingContext2D) {
     }
   }
 
-  const SHIRTS = { cap: MINT, beanie: SAND, bun: RUST } as const;
+  const SHIRTS = { cap: MINT, beanie: SAND, curls: RUST } as const;
 
   function drawFriend(look: Look, hat: Friend["hat"], pack: string) {
     const pose = poseFor(look);
@@ -404,13 +431,11 @@ export function createFigures(x: CanvasRenderingContext2D) {
       stroke("M-9 -51V-36", pack, 9.4);
       stroke("M.4 -31L2.2 -51.5", shirt, 11.5);
       headFrame(tilt, () => {
+        if (hat === "curls") for (const c of CURLS.back) dot(...c, BLONDE);
         drawFace();
-        if (hat === "bun") {
-          fill(
-            "M9.2 -5.2C7 -11.4 2 -12 -3 -11.2C-9 -9.8 -11.3 -4 -10.4 3L-8.2 3C-8 -1 -6.5 -3.4 -4 -4.4C1 -4.6 5 -4.6 9.2 -5.2Z",
-            BROWN,
-          );
-          dot(-8, -11, 4.6, BROWN);
+        if (hat === "curls") {
+          for (const c of CURLS.front) dot(...c, BLONDE);
+          stroke(CURL_LINES, BLONDE_SHADE, 1);
           return;
         }
         x.fillStyle = ORANGE;
