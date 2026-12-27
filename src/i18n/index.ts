@@ -83,8 +83,8 @@ const ui = {
     "site.title": "Kacper Zaleski – AI / Machine Learning Engineer in Vienna",
     "site.description":
       "Kacper Zaleski is an AI / machine learning engineer in Vienna and M.Sc. AI student at JKU Linz: deep learning, medical imaging, knowledge graphs.",
-    "walker.pause": "Pause",
-    "walker.play": "Play",
+    "walker.pause": "Pause animation",
+    "walker.play": "Play animation",
     "home.ctaProjects": "See projects",
     "home.ctaCv": "Read CV",
     "home.projects": "Projects",
@@ -167,8 +167,8 @@ const ui = {
     "site.title": "Kacper Zaleski – AI / Machine Learning Engineer in Wien",
     "site.description":
       "Kacper Zaleski, AI / Machine Learning Engineer in Wien, Masterstudium AI an der JKU Linz: Deep Learning, medizinische Bildgebung, Knowledge Graphs.",
-    "walker.pause": "Pause",
-    "walker.play": "Abspielen",
+    "walker.pause": "Animation anhalten",
+    "walker.play": "Animation abspielen",
     "home.ctaProjects": "Projekte ansehen",
     "home.ctaCv": "Lebenslauf lesen",
     "home.projects": "Projekte",

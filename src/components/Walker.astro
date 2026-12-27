@@ -19,7 +19,12 @@ const t = useTranslations(lang);
   data-pause={t("walker.pause")}
   data-play={t("walker.play")}
   hidden
-></button>
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="pause" d="M8 5.5v13M16 5.5v13"></path>
+    <path class="play" d="M8 5.2 18.5 12 8 18.8Z"></path>
+  </svg>
+</button>
 
 <script>
   import { startWalker } from "~/scripts/walker";
@@ -39,21 +44,48 @@ const t = useTranslations(lang);
     pointer-events: none;
   }
   .walker-toggle {
-    position: fixed;
+    /* Stays on the first screen instead of following the reader. */
+    position: absolute;
     right: 0.5rem;
-    bottom: 0.75rem;
+    top: calc(100svh - 3.5rem);
     z-index: 2;
-    min-height: 2.75rem;
-    padding: 0.4rem 0.8rem;
-    border: 0;
-    border-radius: var(--radius);
-    background: var(--accent);
-    color: var(--accent-contrast);
-    font: 700 0.95rem var(--font-sans);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
     cursor: pointer;
+  }
+  .walker-toggle:hover {
+    border-color: var(--accent);
+  }
+  .walker-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .walker-toggle .play {
+    stroke-width: 2;
+  }
+  .walker-toggle:not([data-paused]) .play,
+  .walker-toggle[data-paused] .pause {
+    display: none;
   }
   .walker-toggle[hidden] {
     display: none;
+  }
+  @media (max-width: 47.5rem) {
+    .walker-toggle {
+      display: none;
+    }
   }
   @media print {
     .walker,
