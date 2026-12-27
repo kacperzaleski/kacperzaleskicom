@@ -8,6 +8,8 @@
   color-scheme: dark;
   --bg: #1e4a38;
   --surface: #143428;
+  /* Night: the hill of the CV trail, the ground in the footer. */
+  --hill: #10261d;
   --text: #f4f6ea;
   --muted: #c6d4c4;
   --border: #3c765a;
@@ -35,6 +37,7 @@
   :root:not([data-theme="light"]) {
     --bg: #10261d;
     --surface: #091711;
+    --hill: #091711;
     --border: #2b5a44;
     --accent-soft: #1d4231;
   }
@@ -43,6 +46,7 @@
 :root[data-theme="dark"] {
   --bg: #10261d;
   --surface: #091711;
+  --hill: #091711;
   --border: #2b5a44;
   --accent-soft: #1d4231;
 }
