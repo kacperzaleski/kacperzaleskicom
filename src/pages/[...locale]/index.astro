@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import ProjectMedia from "~/components/ProjectMedia.astro";
+import ProjectBands from "~/components/ProjectBands.astro";
 import Signpost from "~/components/Signpost.astro";
 import {
   localeStaticPaths,
@@ -10,7 +10,7 @@ import {
 } from "~/i18n";
 import { formatDate, getPosts } from "~/lib/blog";
 import { cvFor, formatSpan } from "~/lib/cv";
-import { getProjects, projectPath, projectText } from "~/lib/projects";
+import { getProjects } from "~/lib/projects";
 import { personSchema, websiteSchema } from "~/lib/seo";
 
 export const getStaticPaths = localeStaticPaths;
@@ -44,28 +44,7 @@ const rows = [
     </div>
   </section>
 
-  <section class="preview" aria-labelledby="projects">
-    <div class="container">
-      <h2 id="projects">{t("home.projects")}</h2>
-      <ul class="projects">
-        {projects.map((p) => {
-          const text = projectText(p, lang);
-          return (
-            <li>
-              <ProjectMedia project={p} lang={lang} />
-              <h3>
-                <a href={projectPath(p.slug, lang)}>{text.title}</a>
-              </h3>
-              <p>{text.tagline}</p>
-            </li>
-          );
-        })}
-      </ul>
-      <a class="button" href={localize("/projects", lang)}>
-        {t("home.allProjects")}
-      </a>
-    </div>
-  </section>
+  <ProjectBands projects={projects} lang={lang} />
 
   <section class="preview" aria-labelledby="cv">
     <div class="container">
@@ -141,10 +120,6 @@ const rows = [
   .preview {
     padding-block: clamp(3rem, 8vh, 5.5rem);
   }
-  /* Covers the lower half of the record, like a sleeve. */
-  .hero + .preview {
-    background: var(--surface);
-  }
   .preview h2 {
     margin: 0 0 1.5rem;
     font-size: clamp(2rem, 4.6vw, 3.25rem);
@@ -153,31 +128,6 @@ const rows = [
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 2rem 1.5rem;
-  }
-  .projects li {
-    position: relative;
-  }
-  .projects h3 {
-    margin: 0.9rem 0 0.3rem;
-    font-size: 1.3rem;
-  }
-  .projects h3 a {
-    text-decoration: none;
-  }
-  /* The whole preview is clickable. */
-  .projects h3 a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .projects p {
-    margin: 0;
-    color: var(--muted);
   }
   .preview .container > .button,
   .preview .actions {
