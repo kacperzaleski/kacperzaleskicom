@@ -44,9 +44,10 @@ const t = useTranslations(lang);
     pointer-events: none;
   }
   .walker-toggle {
-    position: fixed;
+    /* Stays on the first screen instead of following the reader. */
+    position: absolute;
     right: 0.5rem;
-    bottom: 0.75rem;
+    top: calc(100svh - 3.5rem);
     z-index: 2;
     display: grid;
     place-items: center;
@@ -80,6 +81,11 @@ const t = useTranslations(lang);
   }
   .walker-toggle[hidden] {
     display: none;
+  }
+  @media (max-width: 47.5rem) {
+    .walker-toggle {
+      display: none;
+    }
   }
   @media print {
     .walker,
