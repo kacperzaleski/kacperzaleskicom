@@ -60,7 +60,13 @@ const nav = NAV.filter((item) => item.href !== "/blog" || hasPosts);
               href={localize(href, lang)}
               aria-current={isActive(href) ? "page" : undefined}
             >
-              {t(key)}
+              <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+                <circle class="vinyl" cx="22" cy="22" r="21"></circle>
+                <path d="M22 6a16 16 0 0 1 16 16M22 38a16 16 0 0 1-12-5"></path>
+                <circle class="label" cx="22" cy="22" r="7"></circle>
+                <circle class="hole" cx="22" cy="22" r="2"></circle>
+              </svg>
+              <span>{t(key)}</span>
             </a>
           </li>
         ))}
@@ -110,12 +116,6 @@ const nav = NAV.filter((item) => item.href !== "/blog" || hasPosts);
     nav {
       justify-self: start;
     }
-    ul {
-      gap: 0.25rem 1rem;
-    }
-    nav a {
-      font-size: 0.95rem;
-    }
   }
   .brand {
     display: inline-flex;
@@ -154,23 +154,63 @@ const nav = NAV.filter((item) => item.href !== "/blog" || hasPosts);
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.4rem;
+    gap: 0.5rem 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
+  /* Every link is a sleeve with its record; the current page's sticks out. */
   nav a {
-    color: var(--muted);
+    position: relative;
+    display: block;
+    color: var(--paper-text);
+    font: 700 1.2rem/2.6rem var(--font-display);
     text-decoration: none;
-    font-weight: 500;
-  }
-  nav a:hover,
-  nav a[aria-current="page"] {
-    color: var(--text);
   }
   nav a[aria-current="page"] {
-    text-decoration: underline var(--accent);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.35em;
+    margin-right: 1rem;
+  }
+  nav a span {
+    position: relative;
+    display: block;
+    padding-inline: 0.8rem;
+    border-radius: 3px;
+    background: var(--paper);
+  }
+  nav a[aria-current="page"] span {
+    background: var(--accent);
+  }
+  nav svg {
+    position: absolute;
+    top: 0.1rem;
+    right: -0.45rem;
+    width: 2.4rem;
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 2;
+  }
+  nav a[aria-current="page"] svg {
+    right: -1.45rem;
+  }
+  .vinyl {
+    fill: var(--surface);
+    stroke: var(--paper);
+  }
+  .label {
+    fill: var(--accent);
+    stroke: none;
+  }
+  .hole {
+    fill: var(--surface);
+    stroke: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    nav svg {
+      transition: transform 350ms;
+    }
+    nav a:hover svg,
+    nav a:focus-visible svg {
+      transform: translateX(0.5rem) rotate(120deg);
+    }
   }
 </style>
