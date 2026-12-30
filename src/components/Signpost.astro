@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 ---
 
 <div class="signpost" data-walker-above>
-  <svg viewBox="0 0 230 124" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 130 124" aria-hidden="true" focusable="false">
     <path class="post" d="M74 5V120"></path>
     <path d="M36 121H122M50 120l-4-8M57 120l1-10M92 120l3-9M100 120l6-7"></path>
   </svg>
@@ -29,15 +29,20 @@ const t = useTranslations(lang);
     --unit: min(clamp(1px, 0.75px + 0.07vw, 1.3px), 0.26vh);
     position: relative;
     width: fit-content;
-    min-width: calc(230 * var(--unit));
     height: calc(124 * var(--unit));
     padding-top: calc(7 * var(--unit));
+  }
+  /* Beside the name on phones, so it has to leave room for it. */
+  @media (max-width: 47.5rem) {
+    .signpost {
+      --unit: min(0.193vw, 1px);
+    }
   }
   svg {
     position: absolute;
     left: 0;
     top: 0;
-    width: calc(230 * var(--unit));
+    width: calc(130 * var(--unit));
     height: 100%;
     fill: none;
     stroke: var(--text);

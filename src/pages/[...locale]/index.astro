@@ -74,6 +74,19 @@ const posts = (await getPosts()).slice(0, 3);
     font-size: clamp(3.1rem, 8.6vw, 7.25rem);
     margin-bottom: 1.5rem;
   }
+  /* Phones: the signs go beside the name, which leaves the record more room. */
+  @media (max-width: 47.5rem) {
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 11.6vw, 3.1rem);
+    }
+  }
   .preview {
     padding-block: clamp(3rem, 8vh, 5.5rem);
   }
